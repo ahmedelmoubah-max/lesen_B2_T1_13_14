@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>TELC Lesen 13–14 – Insekten und Nordsee</title>
+<style>
+:root {
+  --bg:#eef3f9;
+  --card:#fff;
+  --soft:#edf4ff;
+  --text:#172033;
+  --muted:#66758a;
+  --line:#d5dfec;
+  --blue:#1d4ed8;
+  --purple:#6d28d9;
+  --green:#15803d;
+  --red:#b91c1c;
+  --reader-size:18px;
+}
+
+body.dark {
+  --bg:#07111f;
+  --card:#101d31;
+  --soft:#172a45;
+  --text:#f2f7ff;
+  --muted:#afbed2;
+  --line:#2d4666;
+  --blue:#60a5fa;
+  --purple:#a78bfa;
+  --green:#4ade80;
+  --red:#fda4af;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--text);
+  background:var(--bg);
+  font-family:Arial,"Noto Sans Arabic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,select {
+  font:inherit;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button { border:0; }
+
+.page {
+  width:100%;
+  max-width:720px;
+  margin:0 auto;
+  padding:max(10px,env(safe-area-inset-top)) 10px calc(30px + env(safe-area-inset-bottom));
+}
+
+.toolbar {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 48px 48px 48px;
+  gap:7px;
+  align-items:center;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--card);
+  box-shadow:0 8px 24px rgba(15,23,42,.09);
+}
+
+.toolbar-title {
+  min-width:0;
+  padding:0 4px;
+}
+
+.toolbar-title strong {
+  display:block;
+  overflow:hidden;
+  direction:ltr;
+  text-align:left;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:14px;
+}
+
+.toolbar-title small {
+  display:block;
+  overflow:hidden;
+  margin-top:2px;
+  color:var(--muted);
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:11px;
+}
+
+.tool {
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--text);
+  background:var(--soft);
+  font-weight:900;
+  cursor:pointer;
+}
+
+.tool:active,.action:active,.word:active { transform:scale(.96); }
+
+.hero {
+  margin-top:12px;
+  padding:24px 17px;
+  border-radius:24px;
+  color:white;
+  background:linear-gradient(135deg,#1d4ed8,#6d28d9);
+  box-shadow:0 14px 35px rgba(29,78,216,.20);
+}
+
+.hero-badge {
+  display:inline-block;
+  padding:6px 10px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;
+  background:rgba(255,255,255,.13);
+  font-size:12px;
+  font-weight:900;
+}
+
+.hero h1 {
+  margin:14px 0 8px;
+  direction:ltr;
+  text-align:left;
+  font-size:30px;
+  line-height:1.1;
+}
+
+.hero p {
+  margin:0;
+  line-height:1.75;
+  font-size:15px;
+}
+
+.tip {
+  margin-top:15px;
+  padding:11px 12px;
+  border-radius:13px;
+  background:rgba(0,0,0,.17);
+  line-height:1.65;
+  font-size:13px;
+}
+
+.panel {
+  margin-top:12px;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:var(--card);
+  box-shadow:0 10px 28px rgba(15,23,42,.07);
+}
+
+.panel h2 {
+  margin:0 0 4px;
+  font-size:21px;
+}
+
+.panel-note {
+  margin:0 0 14px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+  font-weight:900;
+}
+
+.progress-track {
+  overflow:hidden;
+  height:11px;
+  border-radius:999px;
+  background:var(--soft);
+}
+
+.progress-bar {
+  width:0%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  transition:width .2s ease;
+}
+
+.instruction {
+  margin-bottom:13px;
+  padding:12px;
+  border-right:5px solid #f59e0b;
+  border-radius:13px;
+  background:var(--soft);
+  line-height:1.85;
+}
+
+.headings {
+  display:grid;
+  gap:8px;
+}
+
+.heading-card {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:10px;
+  align-items:start;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--soft);
+}
+
+.letter {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  color:white;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  font-weight:1000;
+  direction:ltr;
+}
+
+.heading-text {
+  padding-top:6px;
+  font-weight:800;
+  line-height:1.6;
+}
+
+.readings {
+  display:grid;
+  gap:12px;
+}
+
+.reading-card {
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--card);
+}
+
+.reading-card.correct { border:2px solid var(--green); }
+.reading-card.wrong { border:2px solid var(--red); }
+
+.reading-head {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto;
+  gap:9px;
+  align-items:center;
+  padding:10px 11px;
+  border-bottom:1px solid var(--line);
+  background:var(--soft);
+  direction:ltr;
+}
+
+.number {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  color:#111827;
+  background:linear-gradient(135deg,#fde047,#f59e0b);
+  font-size:20px;
+  font-weight:1000;
+}
+
+.feedback {
+  direction:rtl;
+  padding:5px 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+}
+
+.reading-card.correct .feedback {
+  color:var(--green);
+  background:rgba(21,128,61,.10);
+}
+
+.reading-card.wrong .feedback {
+  color:var(--red);
+  background:rgba(185,28,28,.10);
+}
+
+.de {
+  direction:ltr;
+  text-align:left;
+}
+
+.reading-text {
+  padding:15px 13px 9px;
+  font-size:var(--reader-size);
+  line-height:2.02;
+  overflow-wrap:anywhere;
+}
+
+.word {
+  display:inline;
+  margin:0;
+  padding:3px 1px;
+  color:inherit;
+  background:transparent;
+  border-radius:5px;
+  text-decoration:underline;
+  text-decoration-style:dotted;
+  text-decoration-color:var(--blue);
+  text-underline-offset:4px;
+  cursor:pointer;
+}
+
+.word:hover,.word:focus {
+  color:var(--blue);
+  background:rgba(37,99,235,.10);
+  outline:none;
+  text-decoration-style:solid;
+}
+
+.choice {
+  padding:10px 11px 13px;
+}
+
+.choice label {
+  display:block;
+  margin-bottom:6px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:900;
+}
+
+select {
+  width:100%;
+  min-height:54px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--text);
+  background:var(--soft);
+  font-size:16px;
+}
+
+.solution {
+  margin-top:8px;
+  color:var(--red);
+  line-height:1.6;
+  font-size:13px;
+  font-weight:800;
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+  margin-top:14px;
+}
+
+.action {
+  min-height:53px;
+  padding:9px 12px;
+  border-radius:14px;
+  color:var(--text);
+  background:var(--soft);
+  border:1px solid var(--line);
+  font-weight:900;
+  cursor:pointer;
+}
+
+.action.primary {
+  color:white;
+  border:0;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+}
+
+.result {
+  display:none;
+  margin-top:12px;
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  text-align:center;
+  background:var(--soft);
+}
+
+.result.show { display:block; }
+
+.score {
+  direction:ltr;
+  color:var(--blue);
+  font-size:32px;
+  font-weight:1000;
+}
+
+.overlay {
+  display:none;
+  position:fixed;
+  z-index:999;
+  inset:0;
+  align-items:flex-end;
+  justify-content:center;
+  padding:10px 8px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(2,8,23,.50);
+}
+
+.overlay.open { display:flex; }
+
+.sheet {
+  width:100%;
+  max-width:720px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:22px 22px 16px 16px;
+  background:var(--card);
+  box-shadow:0 25px 80px rgba(0,0,0,.35);
+  animation:slideUp .18s ease-out;
+}
+
+.sheet-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:55px;
+  padding:8px 10px 8px 15px;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:13px;
+  font-weight:900;
+}
+
+.close {
+  width:46px;
+  height:46px;
+  border-radius:13px;
+  color:var(--text);
+  background:var(--soft);
+  font-size:20px;
+  cursor:pointer;
+}
+
+.translation {
+  padding:21px 15px 15px;
+  text-align:center;
+}
+
+.translation-word {
+  direction:ltr;
+  color:var(--blue);
+  font-size:31px;
+  font-weight:1000;
+  overflow-wrap:anywhere;
+}
+
+.arrow {
+  margin:7px 0;
+  color:var(--muted);
+  font-size:23px;
+}
+
+.translation-ar {
+  font-size:27px;
+  line-height:1.5;
+  font-weight:1000;
+}
+
+.speak {
+  width:calc(100% - 24px);
+  min-height:52px;
+  margin:0 12px 13px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--text);
+  background:var(--soft);
+  font-weight:900;
+  cursor:pointer;
+}
+
+.toast {
+  display:none;
+  position:fixed;
+  z-index:1200;
+  top:calc(12px + env(safe-area-inset-top));
+  left:50%;
+  width:calc(100% - 24px);
+  max-width:520px;
+  padding:12px 14px;
+  border-radius:13px;
+  color:white;
+  background:#111827;
+  transform:translateX(-50%);
+  text-align:center;
+  font-size:14px;
+  font-weight:900;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+}
+
+.toast.show { display:block; }
+
+@keyframes slideUp {
+  from { transform:translateY(20px); opacity:0; }
+  to { transform:translateY(0); opacity:1; }
+}
+
+@media(min-width:520px) {
+  .headings { grid-template-columns:1fr 1fr; }
+  .actions { grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:350px) {
+  .toolbar { grid-template-columns:minmax(0,1fr) 44px 44px 44px; }
+  .tool { width:44px; height:44px; }
+  .toolbar-title small { display:none; }
+}
+
+@media print {
+  .toolbar,.actions,.overlay,.progress-panel { display:none!important; }
+  body { background:white; }
+  .panel,.reading-card,.hero { box-shadow:none; break-inside:avoid; }
+  .word { text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="toolbar">
+  <div class="toolbar-title"><strong>TELC Lesen 13–14</strong><small>Insekten · Rhein · Nordsee</small></div>
+  <button type="button" class="tool" id="themeBtn" aria-label="الوضع الليلي">☾</button>
+  <button type="button" class="tool" id="fontPlus" aria-label="تكبير الخط">A+</button>
+  <button type="button" class="tool" id="fontMinus" aria-label="تصغير الخط">A−</button>
+</header>
+<section class="hero">
+  <span class="hero-badge">TELC · LESEN · TEIL 1</span>
+  <h1>Lesen 13–14: Insekten</h1>
+  <p>قرا العناوين والنصوص، ومن بعد اختار العنوان المناسب لكل نص.</p>
+  <div class="tip">اضغط على أي كلمة ألمانية باش تبان الترجمة ديالها بالعربية.</div>
+</section>
+<section class="panel progress-panel">
+  <div class="progress-label"><span>التقدم</span><span id="progressText" dir="ltr">0 / 5</span></div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</section>
+<section class="panel">
+  <h2>العناوين A–J</h2><p class="panel-note">قرا العناوين كاملين قبل النصوص.</p>
+  <div class="headings"><article class="heading-card"><span class="letter">A</span><div class="de heading-text"><button type="button" class="word" data-word="Neue" data-translation="جديدة">Neue</button> <button type="button" class="word" data-word="Heuschreckenart" data-translation="نوع من الجراد">Heuschreckenart</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Frankreich" data-translation="فرنسا">Frankreich</button> <button type="button" class="word" data-word="entdeckt" data-translation="اكتُشف">entdeckt</button></div></article>
+<article class="heading-card"><span class="letter">B</span><div class="de heading-text"><button type="button" class="word" data-word="Kleine" data-translation="صغيرة">Kleine</button> <button type="button" class="word" data-word="Plagegeister" data-translation="حشرات مزعجة">Plagegeister</button> <button type="button" class="word" data-word="können" data-translation="يمكنهم">können</button> <button type="button" class="word" data-word="Krankheiten" data-translation="أمراض">Krankheiten</button> <button type="button" class="word" data-word="bringen" data-translation="يجلبون">bringen</button>.</div></article>
+<article class="heading-card"><span class="letter">C</span><div class="de heading-text"><button type="button" class="word" data-word="Landwirte" data-translation="فلاحون">Landwirte</button> <button type="button" class="word" data-word="wollen" data-translation="يريدون">wollen</button> <button type="button" class="word" data-word="Gift" data-translation="سم">Gift</button> <button type="button" class="word" data-word="gegen" data-translation="ضد">gegen</button> <button type="button" class="word" data-word="schädliche" data-translation="ضارة">schädliche</button> <button type="button" class="word" data-word="Insekten" data-translation="حشرات">Insekten</button> <button type="button" class="word" data-word="einsetzen" data-translation="يستعملون">einsetzen</button>. <button type="button" class="word" data-word="Bauern" data-translation="الفلاحون">Bauern</button> <button type="button" class="word" data-word="sind" data-translation="هم / يكونون">sind</button> <button type="button" class="word" data-word="gezwungen" data-translation="مجبورون">gezwungen</button>, <button type="button" class="word" data-word="Gift" data-translation="سم">Gift</button> <button type="button" class="word" data-word="gegen" data-translation="ضد">gegen</button> <button type="button" class="word" data-word="schädliche" data-translation="ضارة">schädliche</button> <button type="button" class="word" data-word="Insekten" data-translation="حشرات">Insekten</button> <button type="button" class="word" data-word="einzusetzen" data-translation="ترجمة غير مضافة">einzusetzen</button>.</div></article>
+<article class="heading-card"><span class="letter">D</span><div class="de heading-text"><button type="button" class="word" data-word="Neue" data-translation="جديدة">Neue</button> <button type="button" class="word" data-word="Mittel" data-translation="وسائل / أدوية">Mittel</button> <button type="button" class="word" data-word="gegen" data-translation="ضد">gegen</button> <button type="button" class="word" data-word="Mücken" data-translation="بعوض">Mücken</button>.</div></article>
+<article class="heading-card"><span class="letter">E</span><div class="de heading-text"><button type="button" class="word" data-word="Neue" data-translation="جديدة">Neue</button> <button type="button" class="word" data-word="Studie" data-translation="دراسة">Studie</button>: <button type="button" class="word" data-word="Nicht" data-translation="لا / ليس">Nicht</button> <button type="button" class="word" data-word="nur" data-translation="فقط">nur</button> <button type="button" class="word" data-word="Affen" data-translation="قرود">Affen</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Delfine" data-translation="دلافين">Delfine</button> <button type="button" class="word" data-word="erkennen" data-translation="يتعرفون">erkennen</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button> <button type="button" class="word" data-word="selbst" data-translation="بنفسه">selbst</button>.</div></article>
+<article class="heading-card"><span class="letter">F</span><div class="de heading-text"><button type="button" class="word" data-word="Probleme" data-translation="مشاكل">Probleme</button> <button type="button" class="word" data-word="beim" data-translation="أثناء">beim</button> <button type="button" class="word" data-word="Versuchsaufbau" data-translation="طريقة إعداد التجربة">Versuchsaufbau</button>: <button type="button" class="word" data-word="Studie" data-translation="دراسة">Studie</button> <button type="button" class="word" data-word="gescheitert" data-translation="فشلت">gescheitert</button>.</div></article>
+<article class="heading-card"><span class="letter">G</span><div class="de heading-text"><button type="button" class="word" data-word="Rhein" data-translation="نهر الراين">Rhein</button> <button type="button" class="word" data-word="nach" data-translation="ترجمة غير مضافة">nach</button> <button type="button" class="word" data-word="Chemieunfall" data-translation="حادث كيميائي">Chemieunfall</button> <button type="button" class="word" data-word="noch" data-translation="ما زال">noch</button> <button type="button" class="word" data-word="immer" data-translation="دائماً / ما زال">immer</button> <button type="button" class="word" data-word="tot" data-translation="ميت">tot</button>.</div></article>
+<article class="heading-card"><span class="letter">H</span><div class="de heading-text"><button type="button" class="word" data-word="Rückblick" data-translation="نظرة إلى الماضي">Rückblick</button>: <button type="button" class="word" data-word="Fischsterben" data-translation="موت الأسماك">Fischsterben</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Rhein" data-translation="نهر الراين">Rhein</button>.</div></article>
+<article class="heading-card"><span class="letter">I</span><div class="de heading-text"><button type="button" class="word" data-word="Um" data-translation="حول / لكي">Um</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Zukunft" data-translation="المستقبل">Zukunft</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Nordsee" data-translation="بحر الشمال">Nordsee</button> <button type="button" class="word" data-word="ist" data-translation="هو / يكون">ist</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="schlecht" data-translation="سيء">schlecht</button> <button type="button" class="word" data-word="bestellt" data-translation="في حالة / موضوع">bestellt</button>.</div></article>
+<article class="heading-card"><span class="letter">J</span><div class="de heading-text"><button type="button" class="word" data-word="WWF" data-translation="منظمة WWF">WWF</button> <button type="button" class="word" data-word="zieht" data-translation="يسحب / يستخلص">zieht</button> <button type="button" class="word" data-word="positive" data-translation="إيجابية">positive</button> <button type="button" class="word" data-word="Bilanz" data-translation="حصيلة">Bilanz</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Nordsee" data-translation="بحر الشمال">Nordsee</button>.</div></article></div>
+</section>
+<section class="panel">
+  <h2>النصوص 1–5</h2><p class="panel-note">اختار لكل نص عنواناً واحداً.</p>
+  <div class="instruction de"><button type="button" class="word" data-word="Lesen" data-translation="اقرأ / القراءة">Lesen</button> <button type="button" class="word" data-word="Sie" data-translation="حضرتك / هي / هم">Sie</button> <button type="button" class="word" data-word="zuerst" data-translation="أولاً">zuerst</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="zehn" data-translation="عشرة">zehn</button> <button type="button" class="word" data-word="Überschriften" data-translation="العناوين">Überschriften</button>. <button type="button" class="word" data-word="Lesen" data-translation="اقرأ / القراءة">Lesen</button> <button type="button" class="word" data-word="Sie" data-translation="حضرتك / هي / هم">Sie</button> <button type="button" class="word" data-word="dann" data-translation="ثم">dann</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="fünf" data-translation="خمسة">fünf</button> <button type="button" class="word" data-word="Texte" data-translation="النصوص">Texte</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="entscheiden" data-translation="قرر / يقرر">entscheiden</button> <button type="button" class="word" data-word="Sie" data-translation="حضرتك / هي / هم">Sie</button>, <button type="button" class="word" data-word="welche" data-translation="أيّ">welche</button> <button type="button" class="word" data-word="Überschrift" data-translation="عنوان">Überschrift</button> (<button type="button" class="word" data-word="a" data-translation="ترجمة غير مضافة">a</button>–<button type="button" class="word" data-word="j" data-translation="ترجمة غير مضافة">j</button>) <button type="button" class="word" data-word="am" data-translation="في / عند">am</button> <button type="button" class="word" data-word="besten" data-translation="الأفضل">besten</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="welchem" data-translation="أيّ">welchem</button> <button type="button" class="word" data-word="Text" data-translation="نص">Text</button> (<button type="button" class="word" data-word="1" data-translation="ترجمة غير مضافة">1</button>–<button type="button" class="word" data-word="5" data-translation="ترجمة غير مضافة">5</button>) <button type="button" class="word" data-word="passt" data-translation="يناسب">passt</button>. <button type="button" class="word" data-word="Tragen" data-translation="اكتب / أدخل">Tragen</button> <button type="button" class="word" data-word="Sie" data-translation="حضرتك / هي / هم">Sie</button> <button type="button" class="word" data-word="Ihre" data-translation="خاصتهم / خاصتها">Ihre</button> <button type="button" class="word" data-word="Lösungen" data-translation="الحلول / الأجوبة">Lösungen</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Antwortbogen" data-translation="ورقة الإجابة">Antwortbogen</button> <button type="button" class="word" data-word="bei" data-translation="عند">bei</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Aufgaben" data-translation="مهام">Aufgaben</button> <button type="button" class="word" data-word="1" data-translation="ترجمة غير مضافة">1</button>–<button type="button" class="word" data-word="5" data-translation="ترجمة غير مضافة">5</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button>.</div>
+  <div class="readings">
+    <article class="reading-card" id="card-1" data-answer="A">
+      <header class="reading-head">
+        <span class="number">1</span>
+        <strong>Text 1</strong>
+        <span class="feedback" id="feedback-1"></span>
+      </header>
+      <div class="de reading-text"><button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="anhaltenden" data-translation="المستمرة">anhaltenden</button> <button type="button" class="word" data-word="außergewöhnlich" data-translation="غير عادية">außergewöhnlich</button> <button type="button" class="word" data-word="hohen" data-translation="عالية">hohen</button> <button type="button" class="word" data-word="Temperaturen" data-translation="درجات الحرارة">Temperaturen</button> <button type="button" class="word" data-word="haben" data-translation="يمتلك">haben</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Süden" data-translation="جنوب">Süden</button> <button type="button" class="word" data-word="Frankreichs" data-translation="فرنسا">Frankreichs</button> <button type="button" class="word" data-word="eine" data-translation="واحدة / أداة نكرة">eine</button> <button type="button" class="word" data-word="Tierplage" data-translation="كارثة حيوانية">Tierplage</button> <button type="button" class="word" data-word="bisher" data-translation="حتى الآن">bisher</button> <button type="button" class="word" data-word="unbekannten" data-translation="غير معروفة">unbekannten</button> <button type="button" class="word" data-word="Ausmaßes" data-translation="حجم / مدى">Ausmaßes</button> <button type="button" class="word" data-word="ausgelöst" data-translation="سببت">ausgelöst</button>. <button type="button" class="word" data-word="Bei" data-translation="عند">Bei</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Plagegeistern" data-translation="حشرات مزعجة">Plagegeistern</button> <button type="button" class="word" data-word="handelt" data-translation="يتعلق الأمر">handelt</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button> <button type="button" class="word" data-word="um" data-translation="حول / لكي">um</button> <button type="button" class="word" data-word="Unmengen" data-translation="كميات هائلة">Unmengen</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="zwei" data-translation="اثنان">zwei</button> <button type="button" class="word" data-word="bis" data-translation="حتى">bis</button> <button type="button" class="word" data-word="dreieinhalb" data-translation="ثلاثة ونصف">dreieinhalb</button> <button type="button" class="word" data-word="Zentimeter" data-translation="سنتيمتر">Zentimeter</button> <button type="button" class="word" data-word="langen" data-translation="طويلة">langen</button> <button type="button" class="word" data-word="Heuschrecken" data-translation="جراد">Heuschrecken</button>, <button type="button" class="word" data-word="sogenannten" data-translation="ما يسمى">sogenannten</button> <button type="button" class="word" data-word="Roten" data-translation="حمراء">Roten</button> <button type="button" class="word" data-word="Schnarrschrecken" data-translation="جراد أحمر مُصرصر">Schnarrschrecken</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="dunklen" data-translation="داكنة">dunklen</button> <button type="button" class="word" data-word="Insekten" data-translation="حشرات">Insekten</button> <button type="button" class="word" data-word="fressen" data-translation="تأكل">fressen</button> <button type="button" class="word" data-word="Felder" data-translation="حقول">Felder</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Wiesen" data-translation="مروج">Wiesen</button> <button type="button" class="word" data-word="kahl" data-translation="عارية / خالية">kahl</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="haben" data-translation="يمتلك">haben</button> <button type="button" class="word" data-word="innerhalb" data-translation="خلال">innerhalb</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="rund" data-translation="حوالي">rund</button> <button type="button" class="word" data-word="sechs" data-translation="ستة">sechs</button> <button type="button" class="word" data-word="Wochen" data-translation="أسابيع">Wochen</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Landschaft" data-translation="منظر طبيعي">Landschaft</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="eine" data-translation="واحدة / أداة نكرة">eine</button> <button type="button" class="word" data-word="trostlose" data-translation="كئيبة">trostlose</button> <button type="button" class="word" data-word="Steppe" data-translation="سهوب / أرض جافة">Steppe</button> <button type="button" class="word" data-word="verwandelt" data-translation="حوّلت">verwandelt</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="Landwirte" data-translation="فلاحون">Landwirte</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Region" data-translation="منطقة">Region</button> <button type="button" class="word" data-word="sind" data-translation="هم / يكونون">sind</button> <button type="button" class="word" data-word="bereits" data-translation="بالفعل">bereits</button> <button type="button" class="word" data-word="verzweifelt" data-translation="يائسون">verzweifelt</button>, <button type="button" class="word" data-word="denn" data-translation="لأن">denn</button> <button type="button" class="word" data-word="ihre" data-translation="خاصتهم / خاصتها">ihre</button> <button type="button" class="word" data-word="gesamte" data-translation="كاملة">gesamte</button> <button type="button" class="word" data-word="Ernte" data-translation="محصول">Ernte</button> <button type="button" class="word" data-word="hat" data-translation="لديه">hat</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button> <button type="button" class="word" data-word="buchstäblich" data-translation="حرفياً">buchstäblich</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Luft" data-translation="هواء">Luft</button> <button type="button" class="word" data-word="aufgelöst" data-translation="اختفت / ذابت">aufgelöst</button>. <button type="button" class="word" data-word="Wenn" data-translation="إذا / عندما">Wenn</button> <button type="button" class="word" data-word="man" data-translation="المرء">man</button> <button type="button" class="word" data-word="über" data-translation="فوق / عبر">über</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="befallenes" data-translation="مصاب">befallenes</button> <button type="button" class="word" data-word="Feld" data-translation="حقل">Feld</button> <button type="button" class="word" data-word="geht" data-translation="يذهب">geht</button>, <button type="button" class="word" data-word="springt" data-translation="يقفز">springt</button> <button type="button" class="word" data-word="bei" data-translation="عند">bei</button> <button type="button" class="word" data-word="jedem" data-translation="كل">jedem</button> <button type="button" class="word" data-word="Schritt" data-translation="خطوة">Schritt</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="Schnarrschreckenschwarm" data-translation="سرب جراد">Schnarrschreckenschwarm</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="Name" data-translation="اسم">Name</button> <button type="button" class="word" data-word="dieser" data-translation="هذه">dieser</button> <button type="button" class="word" data-word="heimischen" data-translation="محلية">heimischen</button> <button type="button" class="word" data-word="Tierart" data-translation="نوع حيواني">Tierart</button> <button type="button" class="word" data-word="hat" data-translation="لديه">hat</button> <button type="button" class="word" data-word="übrigens" data-translation="بالمناسبة">übrigens</button> <button type="button" class="word" data-word="einen" data-translation="واحداً">einen</button> <button type="button" class="word" data-word="ganz" data-translation="تماماً">ganz</button> <button type="button" class="word" data-word="einfachen" data-translation="بسيط">einfachen</button> <button type="button" class="word" data-word="Ursprung" data-translation="أصل">Ursprung</button>: <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="Heuschrecken" data-translation="جراد">Heuschrecken</button> <button type="button" class="word" data-word="machen" data-translation="يفعلون / يصنعون">machen</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="lautes" data-translation="عالٍ">lautes</button> <button type="button" class="word" data-word="Geräusch" data-translation="صوت">Geräusch</button> <button type="button" class="word" data-word="beim" data-translation="أثناء">beim</button> <button type="button" class="word" data-word="Springen" data-translation="القفز">Springen</button> – <button type="button" class="word" data-word="sie" data-translation="حضرتك / هي / هم">sie</button> <button type="button" class="word" data-word="schnarren" data-translation="تصدر صوتاً خشناً">schnarren</button> <button type="button" class="word" data-word="also" data-translation="إذن">also</button> – <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="man" data-translation="المرء">man</button> <button type="button" class="word" data-word="sieht" data-translation="يرى / يبدو">sieht</button> <button type="button" class="word" data-word="an" data-translation="على / عند">an</button> <button type="button" class="word" data-word="ihnen" data-translation="لهم / عندهم">ihnen</button> <button type="button" class="word" data-word="leuchtend" data-translation="لامعة">leuchtend</button> <button type="button" class="word" data-word="rote" data-translation="حمراء">rote</button> <button type="button" class="word" data-word="Hinterflügel" data-translation="الأجنحة الخلفية">Hinterflügel</button>. <button type="button" class="word" data-word="Daher" data-translation="لذلك">Daher</button> <button type="button" class="word" data-word="also" data-translation="إذن">also</button> „<button type="button" class="word" data-word="Rote" data-translation="حمراء">Rote</button> <button type="button" class="word" data-word="Schnarrschrecke" data-translation="ترجمة غير مضافة">Schnarrschrecke</button>“. <button type="button" class="word" data-word="Manche" data-translation="بعض">Manche</button> <button type="button" class="word" data-word="Experten" data-translation="خبراء">Experten</button> <button type="button" class="word" data-word="vermuten" data-translation="يفترضون">vermuten</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Heuschreckenplage" data-translation="غزو الجراد">Heuschreckenplage</button> <button type="button" class="word" data-word="werde" data-translation="سوف / يُقال">werde</button> <button type="button" class="word" data-word="durch" data-translation="من خلال">durch</button> <button type="button" class="word" data-word="einen" data-translation="واحداً">einen</button> <button type="button" class="word" data-word="drastischen" data-translation="حاد / قوي">drastischen</button> <button type="button" class="word" data-word="Klimawandel" data-translation="تغير المناخ">Klimawandel</button> <button type="button" class="word" data-word="ausgelöst" data-translation="سببت">ausgelöst</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="damit" data-translation="بذلك">damit</button> <button type="button" class="word" data-word="verbundene" data-translation="مرتبطة">verbundene</button> <button type="button" class="word" data-word="Aufheizung" data-translation="ارتفاع الحرارة">Aufheizung</button> <button type="button" class="word" data-word="mache" data-translation="يجعل">mache</button> <button type="button" class="word" data-word="Südeuropa" data-translation="جنوب أوروبا">Südeuropa</button> <button type="button" class="word" data-word="immer" data-translation="دائماً / ما زال">immer</button> „<button type="button" class="word" data-word="afrikanischer" data-translation="أكثر إفريقية">afrikanischer</button>“. <button type="button" class="word" data-word="Ein" data-translation="واحد / أداة نكرة">Ein</button> <button type="button" class="word" data-word="deutscher" data-translation="ألماني">deutscher</button> <button type="button" class="word" data-word="Wissenschaftsautor" data-translation="كاتب علمي">Wissenschaftsautor</button> <button type="button" class="word" data-word="wies" data-translation="أشار">wies</button> <button type="button" class="word" data-word="kürzlich" data-translation="مؤخراً">kürzlich</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Internet" data-translation="الإنترنت">Internet</button> <button type="button" class="word" data-word="mehrfach" data-translation="عدة مرات">mehrfach</button> <button type="button" class="word" data-word="darauf" data-translation="إلى ذلك">darauf</button> <button type="button" class="word" data-word="hin" data-translation="نحو / إلى">hin</button>, <button type="button" class="word" data-word="dass" data-translation="أن">dass</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Laufe" data-translation="مسار / خلال">Laufe</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Erdgeschichte" data-translation="تاريخ الأرض">Erdgeschichte</button> <button type="button" class="word" data-word="ständig" data-translation="باستمرار">ständig</button> <button type="button" class="word" data-word="einen" data-translation="واحداً">einen</button> <button type="button" class="word" data-word="Wechsel" data-translation="تغير / تناوب">Wechsel</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Warmzeiten" data-translation="فترات دافئة">Warmzeiten</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Kaltzeiten" data-translation="فترات باردة">Kaltzeiten</button> <button type="button" class="word" data-word="gegeben" data-translation="كان موجوداً">gegeben</button> <button type="button" class="word" data-word="habe" data-translation="قد / لديه">habe</button>, <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="keineswegs" data-translation="بأي حال لا">keineswegs</button> <button type="button" class="word" data-word="abgeschlossen" data-translation="منتهٍ">abgeschlossen</button> <button type="button" class="word" data-word="sei" data-translation="يكون / قيل">sei</button>. <button type="button" class="word" data-word="Zeitweise" data-translation="أحياناً">Zeitweise</button> <button type="button" class="word" data-word="habe" data-translation="قد / لديه">habe</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="Gebiet" data-translation="منطقة">Gebiet</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Europa" data-translation="أوروبا">Europa</button> <button type="button" class="word" data-word="nahe" data-translation="قريب">nahe</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Äquator" data-translation="خط الاستواء">Äquator</button> <button type="button" class="word" data-word="gelegen" data-translation="يقع">gelegen</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="Einsatz" data-translation="استعمال">Einsatz</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Gift" data-translation="سم">Gift</button> <button type="button" class="word" data-word="gegen" data-translation="ضد">gegen</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Heuschrecken" data-translation="جراد">Heuschrecken</button> <button type="button" class="word" data-word="ist" data-translation="هو / يكون">ist</button> <button type="button" class="word" data-word="sehr" data-translation="جداً">sehr</button> <button type="button" class="word" data-word="riskant" data-translation="خطير">riskant</button>. <button type="button" class="word" data-word="Denn" data-translation="لأن">Denn</button> <button type="button" class="word" data-word="dabei" data-translation="أثناء ذلك">dabei</button> <button type="button" class="word" data-word="darf" data-translation="يسمح">darf</button> <button type="button" class="word" data-word="nur" data-translation="فقط">nur</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="Mittel" data-translation="وسائل / أدوية">Mittel</button> <button type="button" class="word" data-word="verwendet" data-translation="استعملت">verwendet</button> <button type="button" class="word" data-word="werden" data-translation="يتم / يصبح">werden</button>, <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="ausschließlich" data-translation="حصراً">ausschließlich</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Heuschrecken" data-translation="جراد">Heuschrecken</button> <button type="button" class="word" data-word="tödlich" data-translation="قاتل">tödlich</button> <button type="button" class="word" data-word="ist" data-translation="هو / يكون">ist</button>, <button type="button" class="word" data-word="nicht" data-translation="لا / ليس">nicht</button> <button type="button" class="word" data-word="aber" data-translation="لكن">aber</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="Bienen" data-translation="نحل">Bienen</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="andere" data-translation="أخرى">andere</button> <button type="button" class="word" data-word="Insekten" data-translation="حشرات">Insekten</button>. <button type="button" class="word" data-word="Auch" data-translation="أيضاً">Auch</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="Vieh" data-translation="ماشية">Vieh</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Bauern" data-translation="الفلاحون">Bauern</button> <button type="button" class="word" data-word="darf" data-translation="يسمح">darf</button> <button type="button" class="word" data-word="nicht" data-translation="لا / ليس">nicht</button> <button type="button" class="word" data-word="durch" data-translation="من خلال">durch</button> <button type="button" class="word" data-word="verseuchtes" data-translation="ملوّث">verseuchtes</button> <button type="button" class="word" data-word="Futter" data-translation="علف">Futter</button> <button type="button" class="word" data-word="gefährdet" data-translation="مهدد">gefährdet</button> <button type="button" class="word" data-word="werden" data-translation="يتم / يصبح">werden</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="einzige" data-translation="الوحيدة">einzige</button> <button type="button" class="word" data-word="gute" data-translation="جيدة">gute</button> <button type="button" class="word" data-word="Nachricht" data-translation="خبر">Nachricht</button>: <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="Menschen" data-translation="الناس">Menschen</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="andere" data-translation="أخرى">andere</button> <button type="button" class="word" data-word="Tiere" data-translation="حيوانات">Tiere</button> <button type="button" class="word" data-word="sind" data-translation="هم / يكونون">sind</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Heuschrecken" data-translation="جراد">Heuschrecken</button> <button type="button" class="word" data-word="völlig" data-translation="تماماً">völlig</button> <button type="button" class="word" data-word="ungefährlich" data-translation="غير خطير">ungefährlich</button>.</div>
+      <div class="choice">
+        <label for="answer-1">العنوان المناسب</label>
+        <select id="answer-1" data-id="1"><option value="">اختار العنوان المناسب</option><option value="A">A — Neue Heuschreckenart in Frankreich entdeckt</option><option value="B">B — Kleine Plagegeister können Krankheiten bringen.</option><option value="C">C — Landwirte wollen Gift gegen schädliche Insekten einsetzen. Bauern sind gezwungen, Gift gegen schädliche Insekten einzusetzen.</option><option value="D">D — Neue Mittel gegen Mücken.</option><option value="E">E — Neue Studie: Nicht nur Affen und Delfine erkennen sich selbst.</option><option value="F">F — Probleme beim Versuchsaufbau: Studie gescheitert.</option><option value="G">G — Rhein nach Chemieunfall noch immer tot.</option><option value="H">H — Rückblick: Fischsterben im Rhein.</option><option value="I">I — Um die Zukunft der Nordsee ist es schlecht bestellt.</option><option value="J">J — WWF zieht positive Bilanz für die Nordsee.</option></select>
+        <div class="solution" id="solution-1"></div>
+      </div>
+    </article>
+    
+    <article class="reading-card" id="card-2" data-answer="H">
+      <header class="reading-head">
+        <span class="number">2</span>
+        <strong>Text 2</strong>
+        <span class="feedback" id="feedback-2"></span>
+      </header>
+      <div class="de reading-text"><button type="button" class="word" data-word="Für" data-translation="لـ / من أجل">Für</button> <button type="button" class="word" data-word="immer" data-translation="دائماً / ما زال">immer</button> <button type="button" class="word" data-word="wird" data-translation="ترجمة غير مضافة">wird</button> <button type="button" class="word" data-word="eine" data-translation="واحدة / أداة نكرة">eine</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="größten" data-translation="الأكبر">größten</button> <button type="button" class="word" data-word="Umweltkatastrophen" data-translation="كوارث بيئية">Umweltkatastrophen</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Namen" data-translation="اسم">Namen</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="damals" data-translation="آنذاك">damals</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Basel" data-translation="بازل">Basel</button> <button type="button" class="word" data-word="ansässigen" data-translation="المقيم / الموجود">ansässigen</button> <button type="button" class="word" data-word="Chemiekonzerns" data-translation="شركة كيميائية">Chemiekonzerns</button> <button type="button" class="word" data-word="Sandoz" data-translation="ساندوز">Sandoz</button> <button type="button" class="word" data-word="verbunden" data-translation="مرتبط">verbunden</button> <button type="button" class="word" data-word="bleiben" data-translation="يبقى">bleiben</button>, <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="jetzt" data-translation="الآن">jetzt</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="Novartis" data-translation="نوفارتيس">Novartis</button> <button type="button" class="word" data-word="gehört" data-translation="ينتمي">gehört</button>. <button type="button" class="word" data-word="1986" data-translation="ترجمة غير مضافة">1986</button> <button type="button" class="word" data-word="führte" data-translation="أدى">führte</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="Brand" data-translation="حريق">Brand</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="einer" data-translation="واحدة">einer</button> <button type="button" class="word" data-word="Lagerhalle" data-translation="مستودع">Lagerhalle</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Konzerns" data-translation="الشركة">Konzerns</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="Verunreinigung" data-translation="تلوث">Verunreinigung</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Rheins" data-translation="نهر الراين">Rheins</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="20" data-translation="ترجمة غير مضافة">20</button> <button type="button" class="word" data-word="Tonnen" data-translation="أطنان">Tonnen</button> <button type="button" class="word" data-word="hochgiftiger" data-translation="ترجمة غير مضافة">hochgiftiger</button> <button type="button" class="word" data-word="Pestizide" data-translation="مبيدات">Pestizide</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Insektizide" data-translation="مبيدات حشرية">Insektizide</button>. <button type="button" class="word" data-word="Auf" data-translation="على / إلى الأعلى">Auf</button> <button type="button" class="word" data-word="einer" data-translation="واحدة">einer</button> <button type="button" class="word" data-word="Länge" data-translation="طول">Länge</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="450" data-translation="ترجمة غير مضافة">450</button> <button type="button" class="word" data-word="Kilometern" data-translation="كيلومترات">Kilometern</button> <button type="button" class="word" data-word="kam" data-translation="حدث / جاء">kam</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="einem" data-translation="ترجمة غير مضافة">einem</button> <button type="button" class="word" data-word="gigantischen" data-translation="ضخم">gigantischen</button> <button type="button" class="word" data-word="Fischsterben" data-translation="موت الأسماك">Fischsterben</button>. <button type="button" class="word" data-word="Vor" data-translation="قبل / أمام">Vor</button> <button type="button" class="word" data-word="allem" data-translation="خصوصاً">allem</button> <button type="button" class="word" data-word="Aale" data-translation="أنقليس">Aale</button> <button type="button" class="word" data-word="waren" data-translation="كانوا">waren</button> <button type="button" class="word" data-word="betroffen" data-translation="متضررون">betroffen</button>. <button type="button" class="word" data-word="Trinkwasser" data-translation="ماء الشرب">Trinkwasser</button> <button type="button" class="word" data-word="konnte" data-translation="استطاع">konnte</button> <button type="button" class="word" data-word="nicht" data-translation="لا / ليس">nicht</button> <button type="button" class="word" data-word="mehr" data-translation="أكثر">mehr</button> <button type="button" class="word" data-word="aus" data-translation="من / يبدو">aus</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Fluss" data-translation="نهر">Fluss</button> <button type="button" class="word" data-word="gewonnen" data-translation="مستخرج">gewonnen</button> <button type="button" class="word" data-word="werden" data-translation="يتم / يصبح">werden</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="öffentliche" data-translation="عام">öffentliche</button> <button type="button" class="word" data-word="Druck" data-translation="ضغط">Druck</button>, <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="als" data-translation="كـ / عندما">als</button> <button type="button" class="word" data-word="Reaktion" data-translation="رد فعل">Reaktion</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Umweltkatastrophe" data-translation="ترجمة غير مضافة">Umweltkatastrophe</button> <button type="button" class="word" data-word="entstanden" data-translation="نشأ">entstanden</button> <button type="button" class="word" data-word="war" data-translation="كان">war</button>, <button type="button" class="word" data-word="führte" data-translation="أدى">führte</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="großen" data-translation="كبيرة">großen</button> <button type="button" class="word" data-word="Investitionen" data-translation="استثمارات">Investitionen</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Gewässerschutz" data-translation="حماية المياه">Gewässerschutz</button>. <button type="button" class="word" data-word="Im" data-translation="في الـ">Im</button> <button type="button" class="word" data-word="Rahmen" data-translation="إطار">Rahmen</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> „<button type="button" class="word" data-word="Aktionsprogramms" data-translation="برنامج عمل">Aktionsprogramms</button> <button type="button" class="word" data-word="Rhein" data-translation="نهر الراين">Rhein</button>“ <button type="button" class="word" data-word="wurden" data-translation="تمّ">wurden</button> <button type="button" class="word" data-word="rund" data-translation="حوالي">rund</button> <button type="button" class="word" data-word="60" data-translation="ترجمة غير مضافة">60</button> <button type="button" class="word" data-word="Milliarden" data-translation="مليارات">Milliarden</button> <button type="button" class="word" data-word="Euro" data-translation="يورو">Euro</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Ausbau" data-translation="توسيع">Ausbau</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Kläranlagen" data-translation="محطات معالجة المياه">Kläranlagen</button> <button type="button" class="word" data-word="entlang" data-translation="على طول">entlang</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Rheinufers" data-translation="ضفة الراين">Rheinufers</button> <button type="button" class="word" data-word="investiert" data-translation="استُثمر">investiert</button>. <button type="button" class="word" data-word="Viele" data-translation="كثير">Viele</button> <button type="button" class="word" data-word="Schwermetalle" data-translation="معادن ثقيلة">Schwermetalle</button> <button type="button" class="word" data-word="wie" data-translation="مثل">wie</button> <button type="button" class="word" data-word="Kupfer" data-translation="نحاس">Kupfer</button>, <button type="button" class="word" data-word="Cadmium" data-translation="كادميوم">Cadmium</button>, <button type="button" class="word" data-word="Blei" data-translation="رصاص">Blei</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Quecksilber" data-translation="زئبق">Quecksilber</button> <button type="button" class="word" data-word="konnten" data-translation="استطاعوا">konnten</button> <button type="button" class="word" data-word="reduziert" data-translation="مخفضة">reduziert</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="teilweise" data-translation="جزئياً">teilweise</button> <button type="button" class="word" data-word="sogar" data-translation="حتى">sogar</button> <button type="button" class="word" data-word="ganz" data-translation="تماماً">ganz</button> <button type="button" class="word" data-word="aus" data-translation="من / يبدو">aus</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Rhein" data-translation="نهر الراين">Rhein</button> <button type="button" class="word" data-word="verbannt" data-translation="أُبعدت">verbannt</button> <button type="button" class="word" data-word="werden" data-translation="يتم / يصبح">werden</button>. <button type="button" class="word" data-word="Angesichts" data-translation="نظراً إلى">Angesichts</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="getroffenen" data-translation="المتخذة">getroffenen</button> <button type="button" class="word" data-word="Maßnahmen" data-translation="إجراءات">Maßnahmen</button> <button type="button" class="word" data-word="spricht" data-translation="يتحدث">spricht</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Internationale" data-translation="دولية">Internationale</button> <button type="button" class="word" data-word="Kommission" data-translation="لجنة">Kommission</button> <button type="button" class="word" data-word="zum" data-translation="ترجمة غير مضافة">zum</button> <button type="button" class="word" data-word="Schutz" data-translation="حماية">Schutz</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Rheins" data-translation="نهر الراين">Rheins</button> (<button type="button" class="word" data-word="IKSR" data-translation="ترجمة غير مضافة">IKSR</button>) <button type="button" class="word" data-word="heute" data-translation="اليوم">heute</button> <button type="button" class="word" data-word="wieder" data-translation="مرة أخرى">wieder</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> „<button type="button" class="word" data-word="guter" data-translation="جيدة">guter</button> <button type="button" class="word" data-word="Wasserqualität" data-translation="جودة المياه">Wasserqualität</button>“ <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Rheins" data-translation="نهر الراين">Rheins</button>. <button type="button" class="word" data-word="63" data-translation="ترجمة غير مضافة">63</button> <button type="button" class="word" data-word="Fischarten" data-translation="أنواع السمك">Fischarten</button> <button type="button" class="word" data-word="sind" data-translation="هم / يكونون">sind</button> <button type="button" class="word" data-word="wieder" data-translation="مرة أخرى">wieder</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Rhein" data-translation="نهر الراين">Rhein</button> <button type="button" class="word" data-word="vertreten" data-translation="موجودة / ممثلة">vertreten</button>, <button type="button" class="word" data-word="darunter" data-translation="من بينها">darunter</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="Lachse" data-translation="سلمون">Lachse</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="Aufgaben" data-translation="مهام">Aufgaben</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Gewässerschutzes" data-translation="حماية المياه">Gewässerschutzes</button> <button type="button" class="word" data-word="gehen" data-translation="تذهب / تستمر">gehen</button> <button type="button" class="word" data-word="aber" data-translation="لكن">aber</button> <button type="button" class="word" data-word="noch" data-translation="ما زال">noch</button> <button type="button" class="word" data-word="weiter" data-translation="أكثر / إلى الأمام">weiter</button>. <button type="button" class="word" data-word="Zink" data-translation="زنك">Zink</button>, <button type="button" class="word" data-word="Kupfer" data-translation="نحاس">Kupfer</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Cadmium" data-translation="كادميوم">Cadmium</button> <button type="button" class="word" data-word="sowie" data-translation="وكذلك">sowie</button> <button type="button" class="word" data-word="Pestizide" data-translation="مبيدات">Pestizide</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Stickstoff" data-translation="نيتروجين">Stickstoff</button> <button type="button" class="word" data-word="bereiten" data-translation="تسبب">bereiten</button> <button type="button" class="word" data-word="weiterhin" data-translation="ما زالت">weiterhin</button> <button type="button" class="word" data-word="Sorgen" data-translation="قلق">Sorgen</button>. <button type="button" class="word" data-word="Kürzlich" data-translation="مؤخراً">Kürzlich</button> <button type="button" class="word" data-word="warnte" data-translation="حذّر">warnte</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="Verbraucherschutzministerium" data-translation="وزارة حماية المستهلك">Verbraucherschutzministerium</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Landes" data-translation="ولاية">Landes</button> <button type="button" class="word" data-word="Nordrhein-Westfalen" data-translation="ترجمة غير مضافة">Nordrhein-Westfalen</button> <button type="button" class="word" data-word="vor" data-translation="قبل / أمام">vor</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Verzehr" data-translation="أكل / استهلاك">Verzehr</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Rheinfischen" data-translation="أسماك الراين">Rheinfischen</button> <button type="button" class="word" data-word="unterhalb" data-translation="أسفل / تحت">unterhalb</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Duisburg" data-translation="دويسبورغ">Duisburg</button>, <button type="button" class="word" data-word="weil" data-translation="لأن">weil</button> <button type="button" class="word" data-word="Tenside" data-translation="مواد منظفة">Tenside</button> <button type="button" class="word" data-word="durch" data-translation="من خلال">durch</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Nebenflüsse" data-translation="روافد">Nebenflüsse</button> <button type="button" class="word" data-word="Möhne" data-translation="مونه">Möhne</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Ruhr" data-translation="الرور">Ruhr</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Rhein" data-translation="نهر الراين">Rhein</button> <button type="button" class="word" data-word="gelangt" data-translation="وصلت">gelangt</button> <button type="button" class="word" data-word="waren" data-translation="كانوا">waren</button>.</div>
+      <div class="choice">
+        <label for="answer-2">العنوان المناسب</label>
+        <select id="answer-2" data-id="2"><option value="">اختار العنوان المناسب</option><option value="A">A — Neue Heuschreckenart in Frankreich entdeckt</option><option value="B">B — Kleine Plagegeister können Krankheiten bringen.</option><option value="C">C — Landwirte wollen Gift gegen schädliche Insekten einsetzen. Bauern sind gezwungen, Gift gegen schädliche Insekten einzusetzen.</option><option value="D">D — Neue Mittel gegen Mücken.</option><option value="E">E — Neue Studie: Nicht nur Affen und Delfine erkennen sich selbst.</option><option value="F">F — Probleme beim Versuchsaufbau: Studie gescheitert.</option><option value="G">G — Rhein nach Chemieunfall noch immer tot.</option><option value="H">H — Rückblick: Fischsterben im Rhein.</option><option value="I">I — Um die Zukunft der Nordsee ist es schlecht bestellt.</option><option value="J">J — WWF zieht positive Bilanz für die Nordsee.</option></select>
+        <div class="solution" id="solution-2"></div>
+      </div>
+    </article>
+    
+    <article class="reading-card" id="card-3" data-answer="B">
+      <header class="reading-head">
+        <span class="number">3</span>
+        <strong>Text 3</strong>
+        <span class="feedback" id="feedback-3"></span>
+      </header>
+      <div class="de reading-text"><button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="Klimawandel" data-translation="تغير المناخ">Klimawandel</button> <button type="button" class="word" data-word="bringt" data-translation="يجلب">bringt</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Verbindung" data-translation="ارتباط">Verbindung</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Globalisierung" data-translation="العولمة">Globalisierung</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button>, <button type="button" class="word" data-word="dass" data-translation="أن">dass</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Deutschland" data-translation="ألمانيا">Deutschland</button> <button type="button" class="word" data-word="Tiere" data-translation="حيوانات">Tiere</button> <button type="button" class="word" data-word="heimisch" data-translation="محلي / مستوطن">heimisch</button> <button type="button" class="word" data-word="werden" data-translation="يتم / يصبح">werden</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="hier" data-translation="هنا">hier</button> <button type="button" class="word" data-word="zuvor" data-translation="من قبل">zuvor</button> <button type="button" class="word" data-word="nicht" data-translation="لا / ليس">nicht</button> <button type="button" class="word" data-word="beobachtet" data-translation="شوهد / لوحظ">beobachtet</button> <button type="button" class="word" data-word="wurden" data-translation="تمّ">wurden</button>. <button type="button" class="word" data-word="Zu" data-translation="إلى / أن">Zu</button> <button type="button" class="word" data-word="diesen" data-translation="ترجمة غير مضافة">diesen</button> <button type="button" class="word" data-word="Neuankömmlingen" data-translation="وافدون جدد">Neuankömmlingen</button> <button type="button" class="word" data-word="gehören" data-translation="ينتمون">gehören</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="exotische" data-translation="غريبة / أجنبية">exotische</button> <button type="button" class="word" data-word="Stechmücken" data-translation="بعوض لاسع">Stechmücken</button>, <button type="button" class="word" data-word="beispielsweise" data-translation="مثلاً">beispielsweise</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="japanische" data-translation="ياباني">japanische</button> <button type="button" class="word" data-word="Bushmosquito" data-translation="بعوضة بوش اليابانية">Bushmosquito</button>. <button type="button" class="word" data-word="Mit" data-translation="مع">Mit</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="exotischen" data-translation="غريبة / أجنبية">exotischen</button> <button type="button" class="word" data-word="Stechmücken" data-translation="بعوض لاسع">Stechmücken</button> <button type="button" class="word" data-word="kommen" data-translation="ترجمة غير مضافة">kommen</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="neue" data-translation="جديدة">neue</button> <button type="button" class="word" data-word="Infektionserreger" data-translation="مسببات العدوى">Infektionserreger</button> <button type="button" class="word" data-word="nach" data-translation="ترجمة غير مضافة">nach</button> <button type="button" class="word" data-word="Deutschland" data-translation="ألمانيا">Deutschland</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="möglicherweise" data-translation="ربما">möglicherweise</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="bisher" data-translation="حتى الآن">bisher</button> <button type="button" class="word" data-word="unbekannte" data-translation="ترجمة غير مضافة">unbekannte</button> <button type="button" class="word" data-word="Krankheiten" data-translation="أمراض">Krankheiten</button> <button type="button" class="word" data-word="beim" data-translation="أثناء">beim</button> <button type="button" class="word" data-word="Menschen" data-translation="الناس">Menschen</button> <button type="button" class="word" data-word="auslösen" data-translation="تسبب">auslösen</button> <button type="button" class="word" data-word="können" data-translation="يمكنهم">können</button>. <button type="button" class="word" data-word="Eine" data-translation="واحدة / أداة نكرة">Eine</button> <button type="button" class="word" data-word="Forschergruppe" data-translation="فريق باحثين">Forschergruppe</button> <button type="button" class="word" data-word="identifizierte" data-translation="حددت">identifizierte</button> <button type="button" class="word" data-word="jetzt" data-translation="الآن">jetzt</button> <button type="button" class="word" data-word="einige" data-translation="ترجمة غير مضافة">einige</button> <button type="button" class="word" data-word="bisher" data-translation="حتى الآن">bisher</button> <button type="button" class="word" data-word="nur" data-translation="فقط">nur</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Afrika" data-translation="إفريقيا">Afrika</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Asien" data-translation="آسيا">Asien</button> <button type="button" class="word" data-word="vorkommende" data-translation="الموجودة">vorkommende</button> <button type="button" class="word" data-word="Erreger" data-translation="مسببات المرض">Erreger</button>. <button type="button" class="word" data-word="Anfang" data-translation="بداية">Anfang</button> <button type="button" class="word" data-word="2011" data-translation="ترجمة غير مضافة">2011</button> <button type="button" class="word" data-word="wurde" data-translation="تمّ">wurde</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="interdisziplinäres" data-translation="متعدد التخصصات">interdisziplinäres</button> <button type="button" class="word" data-word="Projekt" data-translation="مشروع">Projekt</button> <button type="button" class="word" data-word="ins" data-translation="في">ins</button> <button type="button" class="word" data-word="Leben" data-translation="حياة">Leben</button> <button type="button" class="word" data-word="gerufen" data-translation="أُطلق">gerufen</button>. <button type="button" class="word" data-word="Als" data-translation="كـ / عندما">Als</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="erstes" data-translation="أول">erstes</button> <button type="button" class="word" data-word="Ziel" data-translation="هدف">Ziel</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Forschungsarbeit" data-translation="عمل بحثي">Forschungsarbeit</button> <button type="button" class="word" data-word="wird" data-translation="ترجمة غير مضافة">wird</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Erstellung" data-translation="إنشاء">Erstellung</button> <button type="button" class="word" data-word="einer" data-translation="واحدة">einer</button> <button type="button" class="word" data-word="Mückenkarte" data-translation="خريطة البعوض">Mückenkarte</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="Deutschland" data-translation="ألمانيا">Deutschland</button> <button type="button" class="word" data-word="angestrebt" data-translation="مستهدف">angestrebt</button>. „<button type="button" class="word" data-word="Innerhalb" data-translation="خلال">Innerhalb</button> <button type="button" class="word" data-word="weniger" data-translation="أقل">weniger</button> <button type="button" class="word" data-word="Jahre" data-translation="سنوات">Jahre</button> <button type="button" class="word" data-word="wollen" data-translation="يريدون">wollen</button> <button type="button" class="word" data-word="wir" data-translation="ترجمة غير مضافة">wir</button> <button type="button" class="word" data-word="einen" data-translation="واحداً">einen</button> <button type="button" class="word" data-word="Überblick" data-translation="نظرة عامة">Überblick</button> <button type="button" class="word" data-word="über" data-translation="فوق / عبر">über</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Artenverteilung" data-translation="توزيع الأنواع">Artenverteilung</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Mücken" data-translation="بعوض">Mücken</button> <button type="button" class="word" data-word="haben" data-translation="يمتلك">haben</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="wissen" data-translation="نعرف">wissen</button>, <button type="button" class="word" data-word="was" data-translation="ماذا">was</button> <button type="button" class="word" data-word="an" data-translation="على / عند">an</button> <button type="button" class="word" data-word="Viren" data-translation="فيروسات">Viren</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="ihnen" data-translation="لهم / عندهم">ihnen</button> <button type="button" class="word" data-word="steckt" data-translation="يوجد / يختبئ">steckt</button>“, <button type="button" class="word" data-word="so" data-translation="ترجمة غير مضافة">so</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Leiter" data-translation="مدير">Leiter</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Bernhard-Nocht-Instituts" data-translation="ترجمة غير مضافة">Bernhard-Nocht-Instituts</button>, <button type="button" class="word" data-word="Professor" data-translation="أستاذ">Professor</button> <button type="button" class="word" data-word="Dr" data-translation="ترجمة غير مضافة">Dr</button>. <button type="button" class="word" data-word="Sven" data-translation="سفن">Sven</button> <button type="button" class="word" data-word="Klimpel" data-translation="كليمبل">Klimpel</button>. <button type="button" class="word" data-word="Das" data-translation="الـ / هذا">Das</button> <button type="button" class="word" data-word="Bernhard-Nocht-Institut" data-translation="ترجمة غير مضافة">Bernhard-Nocht-Institut</button> <button type="button" class="word" data-word="ist" data-translation="هو / يكون">ist</button> <button type="button" class="word" data-word="eine" data-translation="واحدة / أداة نكرة">eine</button> <button type="button" class="word" data-word="international" data-translation="دولي">international</button> <button type="button" class="word" data-word="anerkannte" data-translation="معترف بها">anerkannte</button> <button type="button" class="word" data-word="Forschungseinrichtung" data-translation="مؤسسة بحثية">Forschungseinrichtung</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="eine" data-translation="واحدة / أداة نكرة">eine</button> <button type="button" class="word" data-word="langjährige" data-translation="طويلة السنوات">langjährige</button> <button type="button" class="word" data-word="Erfahrung" data-translation="خبرة">Erfahrung</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Virendiagnostik" data-translation="تشخيص الفيروسات">Virendiagnostik</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="Projekt" data-translation="مشروع">Projekt</button> <button type="button" class="word" data-word="einbringen" data-translation="يساهم">einbringen</button> <button type="button" class="word" data-word="kann" data-translation="ترجمة غير مضافة">kann</button>. <button type="button" class="word" data-word="Es" data-translation="هو / الأمر">Es</button> <button type="button" class="word" data-word="verfügt" data-translation="يتوفر">verfügt</button> <button type="button" class="word" data-word="über" data-translation="فوق / عبر">über</button> <button type="button" class="word" data-word="Laboratorien" data-translation="مختبرات">Laboratorien</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="höchsten" data-translation="أعلى">höchsten</button> <button type="button" class="word" data-word="Sicherheitsstufe" data-translation="مستوى أمان">Sicherheitsstufe</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="erforderlich" data-translation="ضروري">erforderlich</button> <button type="button" class="word" data-word="sind" data-translation="هم / يكونون">sind</button>, <button type="button" class="word" data-word="um" data-translation="حول / لكي">um</button> <button type="button" class="word" data-word="neue" data-translation="جديدة">neue</button> <button type="button" class="word" data-word="Viren" data-translation="فيروسات">Viren</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="unbekanntem" data-translation="غير معروف">unbekanntem</button> <button type="button" class="word" data-word="Gefährdungspotential" data-translation="خطر محتمل">Gefährdungspotential</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="untersuchen" data-translation="يفحص">untersuchen</button>. <button type="button" class="word" data-word="Mit" data-translation="مع">Mit</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="neu" data-translation="ترجمة غير مضافة">neu</button> <button type="button" class="word" data-word="entdeckten" data-translation="المكتشفة">entdeckten</button>, <button type="button" class="word" data-word="aus" data-translation="من / يبدو">aus</button> <button type="button" class="word" data-word="Asien" data-translation="آسيا">Asien</button> <button type="button" class="word" data-word="stammenden" data-translation="قادمة / أصلها">stammenden</button> <button type="button" class="word" data-word="Mückenart" data-translation="نوع بعوض">Mückenart</button> <button type="button" class="word" data-word="konnten" data-translation="استطاعوا">konnten</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Deutschland" data-translation="ألمانيا">Deutschland</button> <button type="button" class="word" data-word="bisher" data-translation="حتى الآن">bisher</button> <button type="button" class="word" data-word="48" data-translation="ترجمة غير مضافة">48</button> <button type="button" class="word" data-word="Stechmückenarten" data-translation="أنواع البعوض اللاسع">Stechmückenarten</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Entomologen" data-translation="علماء الحشرات">Entomologen</button> <button type="button" class="word" data-word="nachgewiesen" data-translation="ثبت وجودها">nachgewiesen</button> <button type="button" class="word" data-word="werden" data-translation="يتم / يصبح">werden</button>. <button type="button" class="word" data-word="Seit" data-translation="منذ">Seit</button> <button type="button" class="word" data-word="einigen" data-translation="بعض">einigen</button> <button type="button" class="word" data-word="Jahren" data-translation="سنوات">Jahren</button> <button type="button" class="word" data-word="breitete" data-translation="انتشر">breitete</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Malaria-Mücke" data-translation="ترجمة غير مضافة">Malaria-Mücke</button> <button type="button" class="word" data-word="Anopheles" data-translation="أنوفيلة">Anopheles</button> <button type="button" class="word" data-word="plumbeus" data-translation="بلومبيوس">plumbeus</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Südwestdeutschland" data-translation="جنوب غرب ألمانيا">Südwestdeutschland</button> <button type="button" class="word" data-word="aus" data-translation="من / يبدو">aus</button>. <button type="button" class="word" data-word="Auch" data-translation="أيضاً">Auch</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Asiatische" data-translation="آسيوية">Asiatische</button> <button type="button" class="word" data-word="Tigermücke" data-translation="بعوضة النمر">Tigermücke</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="unter" data-translation="تحت">unter</button> <button type="button" class="word" data-word="anderem" data-translation="أمور أخرى">anderem</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="gefährliche" data-translation="خطيرة">gefährliche</button> <button type="button" class="word" data-word="Denguefieber" data-translation="حمى الضنك">Denguefieber</button> <button type="button" class="word" data-word="verbreitet" data-translation="تنشر">verbreitet</button>, <button type="button" class="word" data-word="schaffte" data-translation="نجحت">schaffte</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="2018" data-translation="ترجمة غير مضافة">2018</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Schlagzeilen" data-translation="عناوين الأخبار">Schlagzeilen</button>, <button type="button" class="word" data-word="weil" data-translation="لأن">weil</button> <button type="button" class="word" data-word="sie" data-translation="حضرتك / هي / هم">sie</button> <button type="button" class="word" data-word="am" data-translation="في / عند">am</button> <button type="button" class="word" data-word="Rhein" data-translation="نهر الراين">Rhein</button> <button type="button" class="word" data-word="gefunden" data-translation="وُجدت">gefunden</button> <button type="button" class="word" data-word="wurde" data-translation="تمّ">wurde</button>.</div>
+      <div class="choice">
+        <label for="answer-3">العنوان المناسب</label>
+        <select id="answer-3" data-id="3"><option value="">اختار العنوان المناسب</option><option value="A">A — Neue Heuschreckenart in Frankreich entdeckt</option><option value="B">B — Kleine Plagegeister können Krankheiten bringen.</option><option value="C">C — Landwirte wollen Gift gegen schädliche Insekten einsetzen. Bauern sind gezwungen, Gift gegen schädliche Insekten einzusetzen.</option><option value="D">D — Neue Mittel gegen Mücken.</option><option value="E">E — Neue Studie: Nicht nur Affen und Delfine erkennen sich selbst.</option><option value="F">F — Probleme beim Versuchsaufbau: Studie gescheitert.</option><option value="G">G — Rhein nach Chemieunfall noch immer tot.</option><option value="H">H — Rückblick: Fischsterben im Rhein.</option><option value="I">I — Um die Zukunft der Nordsee ist es schlecht bestellt.</option><option value="J">J — WWF zieht positive Bilanz für die Nordsee.</option></select>
+        <div class="solution" id="solution-3"></div>
+      </div>
+    </article>
+    
+    <article class="reading-card" id="card-4" data-answer="E">
+      <header class="reading-head">
+        <span class="number">4</span>
+        <strong>Text 4</strong>
+        <span class="feedback" id="feedback-4"></span>
+      </header>
+      <div class="de reading-text"><button type="button" class="word" data-word="Forscher" data-translation="باحثون">Forscher</button> <button type="button" class="word" data-word="haben" data-translation="يمتلك">haben</button> <button type="button" class="word" data-word="bei" data-translation="عند">bei</button> <button type="button" class="word" data-word="Versuchen" data-translation="تجارب">Versuchen</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Bronx" data-translation="برونكس">Bronx</button> <button type="button" class="word" data-word="Zoo" data-translation="حديقة حيوان">Zoo</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="New" data-translation="نيو">New</button> <button type="button" class="word" data-word="York" data-translation="يورك">York</button> <button type="button" class="word" data-word="eine" data-translation="واحدة / أداة نكرة">eine</button> <button type="button" class="word" data-word="neue" data-translation="جديدة">neue</button> <button type="button" class="word" data-word="Erkenntnis" data-translation="نتيجة / معرفة">Erkenntnis</button> <button type="button" class="word" data-word="über" data-translation="فوق / عبر">über</button> <button type="button" class="word" data-word="Elefanten" data-translation="فيلة">Elefanten</button> <button type="button" class="word" data-word="erlangt" data-translation="حصلوا">erlangt</button>: <button type="button" class="word" data-word="Sie" data-translation="حضرتك / هي / هم">Sie</button> <button type="button" class="word" data-word="können" data-translation="يمكنهم">können</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button> <button type="button" class="word" data-word="selbst" data-translation="بنفسه">selbst</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Spiegel" data-translation="مرآة">Spiegel</button> <button type="button" class="word" data-word="erkennen" data-translation="يتعرفون">erkennen</button>. <button type="button" class="word" data-word="Zumindest" data-translation="على الأقل">Zumindest</button> <button type="button" class="word" data-word="eines" data-translation="واحد">eines</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="drei" data-translation="ثلاثة">drei</button> <button type="button" class="word" data-word="Versuchstieren" data-translation="حيوانات التجربة">Versuchstieren</button> <button type="button" class="word" data-word="versuchte" data-translation="حاول">versuchte</button>, <button type="button" class="word" data-word="einen" data-translation="واحداً">einen</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="seinem" data-translation="خاصته">seinem</button> <button type="button" class="word" data-word="Kopf" data-translation="رأس">Kopf</button> <button type="button" class="word" data-word="aufgemalten" data-translation="مرسوم">aufgemalten</button> <button type="button" class="word" data-word="Fleck" data-translation="بقعة">Fleck</button>, <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Spiegelbild" data-translation="صورة المرآة">Spiegelbild</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="sehen" data-translation="يرون">sehen</button> <button type="button" class="word" data-word="war" data-translation="كان">war</button>, <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="entfernen" data-translation="يزيل">entfernen</button>. <button type="button" class="word" data-word="Bisher" data-translation="حتى الآن">Bisher</button> <button type="button" class="word" data-word="war" data-translation="كان">war</button> <button type="button" class="word" data-word="unter" data-translation="تحت">unter</button> <button type="button" class="word" data-word="anderem" data-translation="أمور أخرى">anderem</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Affen" data-translation="قرود">Affen</button>, <button type="button" class="word" data-word="Delfinen" data-translation="دلافين">Delfinen</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Elstern" data-translation="عقعق">Elstern</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="ähnliches" data-translation="مشابه">ähnliches</button> <button type="button" class="word" data-word="Verhalten" data-translation="سلوك">Verhalten</button> <button type="button" class="word" data-word="bekannt" data-translation="معروف">bekannt</button>. <button type="button" class="word" data-word="Und" data-translation="و">Und</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="bei" data-translation="عند">bei</button> <button type="button" class="word" data-word="diesen" data-translation="ترجمة غير مضافة">diesen</button> <button type="button" class="word" data-word="reagierten" data-translation="تفاعلوا">reagierten</button> <button type="button" class="word" data-word="nicht" data-translation="لا / ليس">nicht</button> <button type="button" class="word" data-word="immer" data-translation="دائماً / ما زال">immer</button> <button type="button" class="word" data-word="alle" data-translation="كل">alle</button> <button type="button" class="word" data-word="Versuchstiere" data-translation="ترجمة غير مضافة">Versuchstiere</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="einen" data-translation="واحداً">einen</button> <button type="button" class="word" data-word="Spiegel" data-translation="مرآة">Spiegel</button>. <button type="button" class="word" data-word="Es" data-translation="هو / الأمر">Es</button> <button type="button" class="word" data-word="gab" data-translation="ترجمة غير مضافة">gab</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="schon" data-translation="ترجمة غير مضافة">schon</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Vergangenheit" data-translation="الماضي">Vergangenheit</button> <button type="button" class="word" data-word="solche" data-translation="مثل هذه">solche</button> <button type="button" class="word" data-word="Tests" data-translation="اختبارات">Tests</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="Elefanten" data-translation="فيلة">Elefanten</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="aber" data-translation="لكن">aber</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="keine" data-translation="لا يوجد">keine</button> <button type="button" class="word" data-word="Selbsterkenntnis" data-translation="إدراك الذات">Selbsterkenntnis</button> <button type="button" class="word" data-word="schließen" data-translation="يستنتج">schließen</button> <button type="button" class="word" data-word="ließen" data-translation="تركوا / سمحوا">ließen</button>. <button type="button" class="word" data-word="Den" data-translation="الـ">Den</button> <button type="button" class="word" data-word="Grund" data-translation="سبب">Grund</button> <button type="button" class="word" data-word="sieht" data-translation="يرى / يبدو">sieht</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="Wissenschaftler" data-translation="عالم">Wissenschaftler</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Versuchsaufbau" data-translation="طريقة إعداد التجربة">Versuchsaufbau</button>: „<button type="button" class="word" data-word="Das" data-translation="الـ / هذا">Das</button> <button type="button" class="word" data-word="große" data-translation="كبيرة">große</button> <button type="button" class="word" data-word="Problem" data-translation="مشكلة">Problem</button> <button type="button" class="word" data-word="ist" data-translation="هو / يكون">ist</button>, <button type="button" class="word" data-word="einen" data-translation="واحداً">einen</button> <button type="button" class="word" data-word="Spiegel" data-translation="مرآة">Spiegel</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="haben" data-translation="يمتلك">haben</button>, <button type="button" class="word" data-word="der" data-translation="الـ">der</button> ‚<button type="button" class="word" data-word="elefantenfest" data-translation="مناسب للفيلة / قوي ضد الفيلة">elefantenfest</button>‘ <button type="button" class="word" data-word="ist" data-translation="هو / يكون">ist</button>.“ <button type="button" class="word" data-word="Frühere" data-translation="سابقة">Frühere</button> <button type="button" class="word" data-word="Versuche" data-translation="تجارب">Versuche</button> <button type="button" class="word" data-word="hätten" data-translation="كان لديهم">hätten</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="kleine" data-translation="صغيرة">kleine</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="zu" data-translation="إلى / أن">zu</button> <button type="button" class="word" data-word="schwer" data-translation="صعب">schwer</button> <button type="button" class="word" data-word="zugängliche" data-translation="سهل الوصول">zugängliche</button> <button type="button" class="word" data-word="Spiegel" data-translation="مرآة">Spiegel</button> <button type="button" class="word" data-word="verwendet" data-translation="استعملت">verwendet</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="Elefanten" data-translation="فيلة">Elefanten</button> <button type="button" class="word" data-word="aber" data-translation="لكن">aber</button> <button type="button" class="word" data-word="wollten" data-translation="أرادوا">wollten</button> „<button type="button" class="word" data-word="dagegen" data-translation="ضده">dagegen</button> <button type="button" class="word" data-word="knallen" data-translation="يصطدمون">knallen</button>, <button type="button" class="word" data-word="dahinter" data-translation="خلفه">dahinter</button> <button type="button" class="word" data-word="schauen" data-translation="ينظرون">schauen</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Sache" data-translation="أمر / شيء">Sache</button> <button type="button" class="word" data-word="ausprobieren" data-translation="يجربون">ausprobieren</button>, <button type="button" class="word" data-word="bevor" data-translation="قبل أن">bevor</button> <button type="button" class="word" data-word="sie" data-translation="حضرتك / هي / هم">sie</button> <button type="button" class="word" data-word="verstehen" data-translation="يفهمون">verstehen</button>, <button type="button" class="word" data-word="was" data-translation="ماذا">was</button> <button type="button" class="word" data-word="vor" data-translation="قبل / أمام">vor</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button> <button type="button" class="word" data-word="geht" data-translation="يذهب">geht</button>“. <button type="button" class="word" data-word="Deshalb" data-translation="ترجمة غير مضافة">Deshalb</button> <button type="button" class="word" data-word="wurde" data-translation="تمّ">wurde</button> <button type="button" class="word" data-word="diesmal" data-translation="هذه المرة">diesmal</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="2,5" data-translation="ترجمة غير مضافة">2,5</button> <button type="button" class="word" data-word="mal" data-translation="ترجمة غير مضافة">mal</button> <button type="button" class="word" data-word="2,5" data-translation="ترجمة غير مضافة">2,5</button> <button type="button" class="word" data-word="Meter" data-translation="متر">Meter</button> <button type="button" class="word" data-word="großer" data-translation="كبير">großer</button> <button type="button" class="word" data-word="Spiegel" data-translation="مرآة">Spiegel</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="einem" data-translation="ترجمة غير مضافة">einem</button> <button type="button" class="word" data-word="Elefantengehege" data-translation="حظيرة فيلة">Elefantengehege</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="drei" data-translation="ثلاثة">drei</button> <button type="button" class="word" data-word="weiblichen" data-translation="إناث">weiblichen</button> <button type="button" class="word" data-word="asiatischen" data-translation="آسيوية">asiatischen</button> <button type="button" class="word" data-word="Elefanten" data-translation="فيلة">Elefanten</button> <button type="button" class="word" data-word="montiert" data-translation="ثُبت">montiert</button>, <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="stabil" data-translation="ثابت">stabil</button> <button type="button" class="word" data-word="genug" data-translation="كافٍ">genug</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="ausgiebige" data-translation="واسعة">ausgiebige</button> <button type="button" class="word" data-word="Untersuchungen" data-translation="فحوصات">Untersuchungen</button> <button type="button" class="word" data-word="durch" data-translation="من خلال">durch</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Tiere" data-translation="حيوانات">Tiere</button> <button type="button" class="word" data-word="war" data-translation="كان">war</button>. <button type="button" class="word" data-word="Bei" data-translation="عند">Bei</button> <button type="button" class="word" data-word="ähnlichen" data-translation="مشابهة">ähnlichen</button> <button type="button" class="word" data-word="Tests" data-translation="اختبارات">Tests</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="Affen" data-translation="قرود">Affen</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="Delfinen" data-translation="دلافين">Delfinen</button> <button type="button" class="word" data-word="gibt" data-translation="ترجمة غير مضافة">gibt</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="normalerweise" data-translation="عادة">normalerweise</button> <button type="button" class="word" data-word="vier" data-translation="أربعة">vier</button> <button type="button" class="word" data-word="Phasen" data-translation="مراحل">Phasen</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Erkenntnis" data-translation="نتيجة / معرفة">Erkenntnis</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="Spiegel" data-translation="مرآة">Spiegel</button>: <button type="button" class="word" data-word="Zuerst" data-translation="أولاً">Zuerst</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Versuch" data-translation="ترجمة غير مضافة">Versuch</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Kommunikation" data-translation="تواصل">Kommunikation</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="vermeintlichen" data-translation="المفترض">vermeintlichen</button> <button type="button" class="word" data-word="Artgenossen" data-translation="من نفس النوع">Artgenossen</button>, <button type="button" class="word" data-word="dann" data-translation="ثم">dann</button> <button type="button" class="word" data-word="eine" data-translation="واحدة / أداة نكرة">eine</button> <button type="button" class="word" data-word="physische" data-translation="جسدية">physische</button> <button type="button" class="word" data-word="Inspektion" data-translation="فحص">Inspektion</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Spiegels" data-translation="مرآة">Spiegels</button>, <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="Testen" data-translation="اختبار">Testen</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Verhaltens" data-translation="السلوك">Verhaltens</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Spiegelbilds" data-translation="صورة المرآة">Spiegelbilds</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="schließlich" data-translation="أخيراً">schließlich</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Selbsterkenntnis" data-translation="إدراك الذات">Selbsterkenntnis</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="Elefanten" data-translation="فيلة">Elefanten</button> <button type="button" class="word" data-word="übersprangen" data-translation="تجاوزوا">übersprangen</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="erste" data-translation="الأولى">erste</button> <button type="button" class="word" data-word="Phase" data-translation="مرحلة">Phase</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="schauten" data-translation="نظروا">schauten</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Phase" data-translation="مرحلة">Phase</button> <button type="button" class="word" data-word="zwei" data-translation="اثنان">zwei</button> <button type="button" class="word" data-word="hinter" data-translation="ترجمة غير مضافة">hinter</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Spiegel" data-translation="مرآة">Spiegel</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="griffen" data-translation="أمسكوا">griffen</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Rüssel" data-translation="خرطوم الفيل">Rüssel</button> <button type="button" class="word" data-word="dahinter" data-translation="خلفه">dahinter</button>. <button type="button" class="word" data-word="In" data-translation="في">In</button> <button type="button" class="word" data-word="Phase" data-translation="مرحلة">Phase</button> <button type="button" class="word" data-word="drei" data-translation="ثلاثة">drei</button> <button type="button" class="word" data-word="führten" data-translation="قاموا">führten</button> <button type="button" class="word" data-word="sie" data-translation="حضرتك / هي / هم">sie</button> <button type="button" class="word" data-word="verschiedene" data-translation="مختلفة">verschiedene</button> <button type="button" class="word" data-word="Bewegungen" data-translation="حركات">Bewegungen</button> <button type="button" class="word" data-word="durch" data-translation="من خلال">durch</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="verglichen" data-translation="قارنوا">verglichen</button> <button type="button" class="word" data-word="sie" data-translation="حضرتك / هي / هم">sie</button> <button type="button" class="word" data-word="mit" data-translation="مع">mit</button> <button type="button" class="word" data-word="denen" data-translation="تلك">denen</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="Spiegelbildes" data-translation="صورة المرآة">Spiegelbildes</button>. <button type="button" class="word" data-word="Auch" data-translation="أيضاً">Auch</button> <button type="button" class="word" data-word="wenn" data-translation="إذا / عندما">wenn</button> <button type="button" class="word" data-word="sich" data-translation="نفسه / أنفسهم">sich</button> <button type="button" class="word" data-word="dann" data-translation="ثم">dann</button> <button type="button" class="word" data-word="nur" data-translation="فقط">nur</button> <button type="button" class="word" data-word="eines" data-translation="واحد">eines</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Tiere" data-translation="حيوانات">Tiere</button> <button type="button" class="word" data-word="selbst" data-translation="بنفسه">selbst</button> <button type="button" class="word" data-word="erkannte" data-translation="تعرف">erkannte</button>, <button type="button" class="word" data-word="indem" data-translation="عبر أن">indem</button> <button type="button" class="word" data-word="es" data-translation="هو / الأمر">es</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="aufgemalten" data-translation="مرسوم">aufgemalten</button> <button type="button" class="word" data-word="Fleck" data-translation="بقعة">Fleck</button> <button type="button" class="word" data-word="untersuchte" data-translation="فحص">untersuchte</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="nach" data-translation="ترجمة غير مضافة">nach</button> <button type="button" class="word" data-word="einiger" data-translation="بعض">einiger</button> <button type="button" class="word" data-word="Zeit" data-translation="وقت">Zeit</button> <button type="button" class="word" data-word="dann" data-translation="ثم">dann</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="Interesse" data-translation="اهتمام">Interesse</button> <button type="button" class="word" data-word="an" data-translation="على / عند">an</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Fleck" data-translation="بقعة">Fleck</button> <button type="button" class="word" data-word="verlor" data-translation="فقد">verlor</button>, <button type="button" class="word" data-word="sehen" data-translation="يرون">sehen</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Wissenschaftler" data-translation="عالم">Wissenschaftler</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="Ergebnis" data-translation="نتيجة">Ergebnis</button> <button type="button" class="word" data-word="als" data-translation="كـ / عندما">als</button> <button type="button" class="word" data-word="eindeutigen" data-translation="واضح">eindeutigen</button> <button type="button" class="word" data-word="Beweis" data-translation="دليل">Beweis</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Fähigkeit" data-translation="قدرة">Fähigkeit</button> <button type="button" class="word" data-word="zur" data-translation="ترجمة غير مضافة">zur</button> <button type="button" class="word" data-word="Selbsterkenntnis" data-translation="إدراك الذات">Selbsterkenntnis</button>. <button type="button" class="word" data-word="Als" data-translation="كـ / عندما">Als</button> <button type="button" class="word" data-word="Nächstes" data-translation="التالي">Nächstes</button> <button type="button" class="word" data-word="wollen" data-translation="يريدون">wollen</button> <button type="button" class="word" data-word="sie" data-translation="حضرتك / هي / هم">sie</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Fähigkeiten" data-translation="قدرات">Fähigkeiten</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Elefanten" data-translation="فيلة">Elefanten</button> <button type="button" class="word" data-word="auch" data-translation="أيضاً">auch</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="ihrer" data-translation="ترجمة غير مضافة">ihrer</button> <button type="button" class="word" data-word="natürlichen" data-translation="طبيعية">natürlichen</button> <button type="button" class="word" data-word="Umgebung" data-translation="بيئة">Umgebung</button> <button type="button" class="word" data-word="weiter" data-translation="أكثر / إلى الأمام">weiter</button> <button type="button" class="word" data-word="erforschen" data-translation="يبحثون">erforschen</button>.</div>
+      <div class="choice">
+        <label for="answer-4">العنوان المناسب</label>
+        <select id="answer-4" data-id="4"><option value="">اختار العنوان المناسب</option><option value="A">A — Neue Heuschreckenart in Frankreich entdeckt</option><option value="B">B — Kleine Plagegeister können Krankheiten bringen.</option><option value="C">C — Landwirte wollen Gift gegen schädliche Insekten einsetzen. Bauern sind gezwungen, Gift gegen schädliche Insekten einzusetzen.</option><option value="D">D — Neue Mittel gegen Mücken.</option><option value="E">E — Neue Studie: Nicht nur Affen und Delfine erkennen sich selbst.</option><option value="F">F — Probleme beim Versuchsaufbau: Studie gescheitert.</option><option value="G">G — Rhein nach Chemieunfall noch immer tot.</option><option value="H">H — Rückblick: Fischsterben im Rhein.</option><option value="I">I — Um die Zukunft der Nordsee ist es schlecht bestellt.</option><option value="J">J — WWF zieht positive Bilanz für die Nordsee.</option></select>
+        <div class="solution" id="solution-4"></div>
+      </div>
+    </article>
+    
+    <article class="reading-card" id="card-5" data-answer="I">
+      <header class="reading-head">
+        <span class="number">5</span>
+        <strong>Text 5</strong>
+        <span class="feedback" id="feedback-5"></span>
+      </header>
+      <div class="de reading-text"><button type="button" class="word" data-word="Heute" data-translation="اليوم">Heute</button> <button type="button" class="word" data-word="und" data-translation="و">und</button> <button type="button" class="word" data-word="morgen" data-translation="غداً">morgen</button> <button type="button" class="word" data-word="tagt" data-translation="ينعقد">tagt</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Göteborg" data-translation="غوتنبرغ">Göteborg</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Internationale" data-translation="دولية">Internationale</button> <button type="button" class="word" data-word="Nordseekonferenz" data-translation="مؤتمر بحر الشمال">Nordseekonferenz</button> (<button type="button" class="word" data-word="INK" data-translation="ترجمة غير مضافة">INK</button>), <button type="button" class="word" data-word="an" data-translation="على / عند">an</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Regierungsvertreter" data-translation="ممثلو الحكومة">Regierungsvertreter</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="acht" data-translation="ثمانية">acht</button> <button type="button" class="word" data-word="Nordsee-Anrainerstaaten" data-translation="ترجمة غير مضافة">Nordsee-Anrainerstaaten</button> <button type="button" class="word" data-word="teilnehmen" data-translation="يشاركون">teilnehmen</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="World" data-translation="العالمي">World</button> <button type="button" class="word" data-word="Wide" data-translation="واسع">Wide</button> <button type="button" class="word" data-word="Fund" data-translation="صندوق">Fund</button> <button type="button" class="word" data-word="For" data-translation="ترجمة غير مضافة">For</button> <button type="button" class="word" data-word="Nature" data-translation="الطبيعة">Nature</button> (<button type="button" class="word" data-word="WWF" data-translation="منظمة WWF">WWF</button>) <button type="button" class="word" data-word="kritisierte" data-translation="انتقد">kritisierte</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="diesem" data-translation="هذا">diesem</button> <button type="button" class="word" data-word="Zusammenhang" data-translation="سياق">Zusammenhang</button>, <button type="button" class="word" data-word="dass" data-translation="أن">dass</button> <button type="button" class="word" data-word="dies" data-translation="الـ / التي">dies</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="letzte" data-translation="الأخير">letzte</button> <button type="button" class="word" data-word="Treffen" data-translation="لقاءات">Treffen</button> <button type="button" class="word" data-word="dieser" data-translation="هذه">dieser</button> <button type="button" class="word" data-word="Art" data-translation="نوع">Art</button> <button type="button" class="word" data-word="sei" data-translation="يكون / قيل">sei</button>. <button type="button" class="word" data-word="Künftig" data-translation="مستقبلاً">Künftig</button> <button type="button" class="word" data-word="sollen" data-translation="ترجمة غير مضافة">sollen</button> <button type="button" class="word" data-word="Fragen" data-translation="قضايا / أسئلة">Fragen</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Nordsee" data-translation="بحر الشمال">Nordsee</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="europäischer" data-translation="أوروبي">europäischer</button> <button type="button" class="word" data-word="Ebene" data-translation="مستوى">Ebene</button> <button type="button" class="word" data-word="behandelt" data-translation="تعالج">behandelt</button> <button type="button" class="word" data-word="werden" data-translation="يتم / يصبح">werden</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="WWF" data-translation="منظمة WWF">WWF</button> <button type="button" class="word" data-word="befürchtet" data-translation="يخاف / يتوقع سلباً">befürchtet</button>, <button type="button" class="word" data-word="dass" data-translation="أن">dass</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Berücksichtigung" data-translation="مراعاة">Berücksichtigung</button> <button type="button" class="word" data-word="ökologischer" data-translation="بيئية">ökologischer</button> <button type="button" class="word" data-word="Belange" data-translation="مصالح / شؤون">Belange</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Nordsee" data-translation="بحر الشمال">Nordsee</button> <button type="button" class="word" data-word="künftig" data-translation="مستقبلاً">künftig</button> <button type="button" class="word" data-word="im" data-translation="في الـ">im</button> <button type="button" class="word" data-word="europäischen" data-translation="ترجمة غير مضافة">europäischen</button> <button type="button" class="word" data-word="Rahmen" data-translation="إطار">Rahmen</button> <button type="button" class="word" data-word="vernachlässigt" data-translation="تُهمل">vernachlässigt</button> <button type="button" class="word" data-word="werde" data-translation="سوف / يُقال">werde</button>: „<button type="button" class="word" data-word="Es" data-translation="هو / الأمر">Es</button> <button type="button" class="word" data-word="sieht" data-translation="يرى / يبدو">sieht</button> <button type="button" class="word" data-word="nicht" data-translation="لا / ليس">nicht</button> <button type="button" class="word" data-word="gut" data-translation="جيد">gut</button> <button type="button" class="word" data-word="aus" data-translation="من / يبدو">aus</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Nordsee" data-translation="بحر الشمال">Nordsee</button>“. <button type="button" class="word" data-word="So" data-translation="ترجمة غير مضافة">So</button> <button type="button" class="word" data-word="fasste" data-translation="لخّص">fasste</button> <button type="button" class="word" data-word="WWF-Meeresschützer" data-translation="ترجمة غير مضافة">WWF-Meeresschützer</button> <button type="button" class="word" data-word="Stefan" data-translation="ستيفان">Stefan</button> <button type="button" class="word" data-word="Lutter" data-translation="لوتر">Lutter</button> <button type="button" class="word" data-word="diese" data-translation="ترجمة غير مضافة">diese</button> <button type="button" class="word" data-word="Besorgnis" data-translation="قلق">Besorgnis</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="Worte" data-translation="كلمات">Worte</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="WWF" data-translation="منظمة WWF">WWF</button> <button type="button" class="word" data-word="ist" data-translation="هو / يكون">ist</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Ansicht" data-translation="رأي">Ansicht</button>, <button type="button" class="word" data-word="dass" data-translation="أن">dass</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Treffen" data-translation="لقاءات">Treffen</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="INK" data-translation="ترجمة غير مضافة">INK</button> <button type="button" class="word" data-word="richtungsweisende" data-translation="مهمة / تحدد الاتجاه">richtungsweisende</button> <button type="button" class="word" data-word="Beschlüsse" data-translation="قرارات">Beschlüsse</button> <button type="button" class="word" data-word="zum" data-translation="ترجمة غير مضافة">zum</button> <button type="button" class="word" data-word="Nordseeschutz" data-translation="حماية بحر الشمال">Nordseeschutz</button> <button type="button" class="word" data-word="gefasst" data-translation="اتُخذت">gefasst</button> <button type="button" class="word" data-word="worden" data-translation="ترجمة غير مضافة">worden</button> <button type="button" class="word" data-word="seien" data-translation="يكون / قيل">seien</button>. <button type="button" class="word" data-word="Das" data-translation="الـ / هذا">Das</button> <button type="button" class="word" data-word="Problem" data-translation="مشكلة">Problem</button> <button type="button" class="word" data-word="sei" data-translation="يكون / قيل">sei</button> <button type="button" class="word" data-word="allerdings" data-translation="لكن">allerdings</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Umsetzung" data-translation="تنفيذ">Umsetzung</button> <button type="button" class="word" data-word="dieser" data-translation="هذه">dieser</button> <button type="button" class="word" data-word="Beschlüsse" data-translation="قرارات">Beschlüsse</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="politisches" data-translation="سياسي">politisches</button> <button type="button" class="word" data-word="Handeln" data-translation="عمل / تصرف">Handeln</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Anrainerstaaten" data-translation="الدول الساحلية">Anrainerstaaten</button>. <button type="button" class="word" data-word="Zu" data-translation="إلى / أن">Zu</button> <button type="button" class="word" data-word="diesen" data-translation="ترجمة غير مضافة">diesen</button> <button type="button" class="word" data-word="Beschlüssen" data-translation="قرارات">Beschlüssen</button> <button type="button" class="word" data-word="gehörte" data-translation="انتمى / كان ضمن">gehörte</button> <button type="button" class="word" data-word="beispielsweise" data-translation="مثلاً">beispielsweise</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="2001" data-translation="ترجمة غير مضافة">2001</button> <button type="button" class="word" data-word="vereinbarte" data-translation="متفق عليه">vereinbarte</button> <button type="button" class="word" data-word="Abkommen" data-translation="اتفاقية">Abkommen</button> <button type="button" class="word" data-word="zum" data-translation="ترجمة غير مضافة">zum</button> <button type="button" class="word" data-word="Verbot" data-translation="منع">Verbot</button> <button type="button" class="word" data-word="giftiger" data-translation="سامة">giftiger</button> <button type="button" class="word" data-word="Schiffsfarben" data-translation="دهانات السفن">Schiffsfarben</button> <button type="button" class="word" data-word="sowie" data-translation="وكذلك">sowie</button> <button type="button" class="word" data-word="ein" data-translation="واحد / أداة نكرة">ein</button> <button type="button" class="word" data-word="weiteres" data-translation="آخر">weiteres</button> <button type="button" class="word" data-word="Abkommen" data-translation="اتفاقية">Abkommen</button>, <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Verunreinigung" data-translation="تلوث">Verunreinigung</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Nordsee" data-translation="بحر الشمال">Nordsee</button> <button type="button" class="word" data-word="durch" data-translation="من خلال">durch</button> <button type="button" class="word" data-word="von" data-translation="من">von</button> <button type="button" class="word" data-word="Schiffen" data-translation="ترجمة غير مضافة">Schiffen</button> <button type="button" class="word" data-word="abgelassenes" data-translation="مفرغ / مصروف">abgelassenes</button> <button type="button" class="word" data-word="Ballastwasser" data-translation="مياه الصابورة">Ballastwasser</button> <button type="button" class="word" data-word="bekämpfen" data-translation="يكافح">bekämpfen</button> <button type="button" class="word" data-word="sollte" data-translation="كان ينبغي">sollte</button>. <button type="button" class="word" data-word="Diese" data-translation="ترجمة غير مضافة">Diese</button> <button type="button" class="word" data-word="Abkommen" data-translation="اتفاقية">Abkommen</button> <button type="button" class="word" data-word="wurden" data-translation="تمّ">wurden</button> <button type="button" class="word" data-word="erst" data-translation="فقط / أولاً">erst</button> <button type="button" class="word" data-word="zum" data-translation="ترجمة غير مضافة">zum</button> <button type="button" class="word" data-word="Teil" data-translation="جزء">Teil</button> <button type="button" class="word" data-word="umgesetzt" data-translation="نُفذ">umgesetzt</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="WWF" data-translation="منظمة WWF">WWF</button> <button type="button" class="word" data-word="befürchtet" data-translation="يخاف / يتوقع سلباً">befürchtet</button> <button type="button" class="word" data-word="nun" data-translation="ترجمة غير مضافة">nun</button>, <button type="button" class="word" data-word="dass" data-translation="أن">dass</button> <button type="button" class="word" data-word="diese" data-translation="ترجمة غير مضافة">diese</button> <button type="button" class="word" data-word="wichtigen" data-translation="مهمة">wichtigen</button> <button type="button" class="word" data-word="INK-Initiativen" data-translation="ترجمة غير مضافة">INK-Initiativen</button> <button type="button" class="word" data-word="unter" data-translation="تحت">unter</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Tisch" data-translation="طاولة">Tisch</button> <button type="button" class="word" data-word="fallen" data-translation="تسقط">fallen</button> <button type="button" class="word" data-word="könnten" data-translation="يمكن أن">könnten</button>. <button type="button" class="word" data-word="Anlässlich" data-translation="بمناسبة">Anlässlich</button> <button type="button" class="word" data-word="des" data-translation="ترجمة غير مضافة">des</button> <button type="button" class="word" data-word="letzten" data-translation="الأخير">letzten</button> <button type="button" class="word" data-word="Treffens" data-translation="لقاءات">Treffens</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Anrainerstaaten" data-translation="الدول الساحلية">Anrainerstaaten</button> <button type="button" class="word" data-word="erneuerte" data-translation="جدد">erneuerte</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="WWF" data-translation="منظمة WWF">WWF</button> <button type="button" class="word" data-word="seine" data-translation="ترجمة غير مضافة">seine</button> <button type="button" class="word" data-word="Kritik" data-translation="انتقاد">Kritik</button> <button type="button" class="word" data-word="an" data-translation="على / عند">an</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Fischereipolitik" data-translation="سياسة الصيد">Fischereipolitik</button>. <button type="button" class="word" data-word="Das" data-translation="الـ / هذا">Das</button> <button type="button" class="word" data-word="Ziel" data-translation="هدف">Ziel</button> <button type="button" class="word" data-word="einer" data-translation="واحدة">einer</button> <button type="button" class="word" data-word="nachhaltigen" data-translation="مستدامة">nachhaltigen</button> <button type="button" class="word" data-word="Fischereipolitik" data-translation="سياسة الصيد">Fischereipolitik</button> <button type="button" class="word" data-word="stehe" data-translation="تكون / تقف">stehe</button> <button type="button" class="word" data-word="zwar" data-translation="صحيح أن">zwar</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Tagesordnung" data-translation="جدول الأعمال">Tagesordnung</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Konferenz" data-translation="مؤتمر">Konferenz</button>, <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="alltägliche" data-translation="يومية">alltägliche</button> <button type="button" class="word" data-word="Praxis" data-translation="ممارسة">Praxis</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="EU" data-translation="الاتحاد الأوروبي">EU</button> <button type="button" class="word" data-word="sei" data-translation="يكون / قيل">sei</button> <button type="button" class="word" data-word="jedoch" data-translation="لكن">jedoch</button> <button type="button" class="word" data-word="durch" data-translation="من خلال">durch</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> „<button type="button" class="word" data-word="Plünderung" data-translation="نهب">Plünderung</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Fischbestände" data-translation="مخزون السمك">Fischbestände</button>“ <button type="button" class="word" data-word="gekennzeichnet" data-translation="مميزة / موصوفة">gekennzeichnet</button>. <button type="button" class="word" data-word="Die" data-translation="الـ / التي">Die</button> <button type="button" class="word" data-word="Kabeljaubestände" data-translation="مخزون القد">Kabeljaubestände</button> <button type="button" class="word" data-word="stünden" data-translation="تقف / تكون">stünden</button> <button type="button" class="word" data-word="kurz" data-translation="قريباً / قصير">kurz</button> <button type="button" class="word" data-word="vor" data-translation="قبل / أمام">vor</button> <button type="button" class="word" data-word="dem" data-translation="الـ">dem</button> <button type="button" class="word" data-word="Zusammenbruch" data-translation="انهيار">Zusammenbruch</button>, <button type="button" class="word" data-word="sagte" data-translation="قال">sagte</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="WWF-Fischereiexperte" data-translation="ترجمة غير مضافة">WWF-Fischereiexperte</button>. <button type="button" class="word" data-word="Ein" data-translation="واحد / أداة نكرة">Ein</button> <button type="button" class="word" data-word="notwendiger" data-translation="ضروري">notwendiger</button> <button type="button" class="word" data-word="Fangstopp" data-translation="منع الصيد">Fangstopp</button> <button type="button" class="word" data-word="für" data-translation="لـ / من أجل">für</button> <button type="button" class="word" data-word="diese" data-translation="ترجمة غير مضافة">diese</button> <button type="button" class="word" data-word="Fischart" data-translation="نوع سمك">Fischart</button> <button type="button" class="word" data-word="sei" data-translation="يكون / قيل">sei</button> <button type="button" class="word" data-word="jedoch" data-translation="لكن">jedoch</button> <button type="button" class="word" data-word="nicht" data-translation="لا / ليس">nicht</button> <button type="button" class="word" data-word="geplant" data-translation="مخطط">geplant</button>. <button type="button" class="word" data-word="Ein" data-translation="واحد / أداة نكرة">Ein</button> <button type="button" class="word" data-word="weiteres" data-translation="آخر">weiteres</button> <button type="button" class="word" data-word="ungelöstes" data-translation="غير محلول">ungelöstes</button> <button type="button" class="word" data-word="Problem" data-translation="مشكلة">Problem</button> <button type="button" class="word" data-word="sei" data-translation="يكون / قيل">sei</button> <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="Beifang-Problem" data-translation="ترجمة غير مضافة">Beifang-Problem</button>. <button type="button" class="word" data-word="Der" data-translation="الـ">Der</button> <button type="button" class="word" data-word="WWF-Sprecher" data-translation="ترجمة غير مضافة">WWF-Sprecher</button> <button type="button" class="word" data-word="brachte" data-translation="قدم">brachte</button> <button type="button" class="word" data-word="dazu" data-translation="ترجمة غير مضافة">dazu</button> <button type="button" class="word" data-word="folgendes" data-translation="التالي">folgendes</button> <button type="button" class="word" data-word="Rechenbeispiel" data-translation="مثال حسابي">Rechenbeispiel</button>: <button type="button" class="word" data-word="Auf" data-translation="على / إلى الأعلى">Auf</button> <button type="button" class="word" data-word="jedes" data-translation="كل">jedes</button> <button type="button" class="word" data-word="Kilo" data-translation="كيلو">Kilo</button> <button type="button" class="word" data-word="Plattfisch" data-translation="سمك مفلطح">Plattfisch</button>, <button type="button" class="word" data-word="das" data-translation="الـ / هذا">das</button> <button type="button" class="word" data-word="auf" data-translation="على / إلى الأعلى">auf</button> <button type="button" class="word" data-word="den" data-translation="الـ">den</button> <button type="button" class="word" data-word="Tellern" data-translation="صحون">Tellern</button> <button type="button" class="word" data-word="lande" data-translation="يصل / يقع">lande</button>, <button type="button" class="word" data-word="gingen" data-translation="ذهبوا">gingen</button> <button type="button" class="word" data-word="über" data-translation="فوق / عبر">über</button> <button type="button" class="word" data-word="fünf" data-translation="خمسة">fünf</button> <button type="button" class="word" data-word="Kilo" data-translation="كيلو">Kilo</button> <button type="button" class="word" data-word="ungenutzter" data-translation="غير مستعمل">ungenutzter</button> <button type="button" class="word" data-word="Beifang" data-translation="صيد جانبي">Beifang</button> <button type="button" class="word" data-word="in" data-translation="في">in</button> <button type="button" class="word" data-word="die" data-translation="الـ / التي">die</button> <button type="button" class="word" data-word="Netze" data-translation="شباك">Netze</button> <button type="button" class="word" data-word="der" data-translation="الـ">der</button> <button type="button" class="word" data-word="Fangflotten" data-translation="أساطيل الصيد">Fangflotten</button>.</div>
+      <div class="choice">
+        <label for="answer-5">العنوان المناسب</label>
+        <select id="answer-5" data-id="5"><option value="">اختار العنوان المناسب</option><option value="A">A — Neue Heuschreckenart in Frankreich entdeckt</option><option value="B">B — Kleine Plagegeister können Krankheiten bringen.</option><option value="C">C — Landwirte wollen Gift gegen schädliche Insekten einsetzen. Bauern sind gezwungen, Gift gegen schädliche Insekten einzusetzen.</option><option value="D">D — Neue Mittel gegen Mücken.</option><option value="E">E — Neue Studie: Nicht nur Affen und Delfine erkennen sich selbst.</option><option value="F">F — Probleme beim Versuchsaufbau: Studie gescheitert.</option><option value="G">G — Rhein nach Chemieunfall noch immer tot.</option><option value="H">H — Rückblick: Fischsterben im Rhein.</option><option value="I">I — Um die Zukunft der Nordsee ist es schlecht bestellt.</option><option value="J">J — WWF zieht positive Bilanz für die Nordsee.</option></select>
+        <div class="solution" id="solution-5"></div>
+      </div>
+    </article>
+    </div>
+  <div class="actions">
+    <button type="button" class="action primary" id="checkBtn">تصحيح الأجوبة</button>
+    <button type="button" class="action" id="solutionsBtn">إظهار الحل</button>
+    <button type="button" class="action" id="resetBtn">إعادة التمرين</button>
+    <button type="button" class="action" id="printBtn">طباعة / PDF</button>
+  </div>
+  <div class="result" id="result"><div class="score" id="score">0 / 5</div><p id="resultMessage"></p></div>
+</section>
+</main>
+<div class="overlay" id="overlay" aria-hidden="true">
+<section class="sheet">
+<header class="sheet-head"><span>ترجمة الكلمة</span><button type="button" class="close" id="closeBtn" aria-label="إغلاق">✕</button></header>
+<div class="translation"><div class="translation-word" id="selectedWord">Insekten</div><div class="arrow">↓</div><div class="translation-ar" id="selectedTranslation">حشرات</div></div>
+<button type="button" class="speak" id="speakBtn">🔊 سماع النطق</button>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  "use strict";
+
+  var readerSize = 18;
+  var currentWord = "";
+  var toastTimer = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function showToast(message) {
+    var toast = byId("toast");
+    toast.textContent = message;
+    toast.className = "toast show";
+
+    if (toastTimer) window.clearTimeout(toastTimer);
+
+    toastTimer = window.setTimeout(function () {
+      toast.className = "toast";
+    }, 2300);
+  }
+
+  function setFontSize(value) {
+    readerSize = value;
+
+    if (readerSize < 15) readerSize = 15;
+    if (readerSize > 27) readerSize = 27;
+
+    document.documentElement.style.setProperty("--reader-size", readerSize + "px");
+    showToast("حجم الخط: " + readerSize);
+  }
+
+  function openTranslation(button) {
+    currentWord = button.getAttribute("data-word") || "";
+    byId("selectedWord").textContent = currentWord;
+    byId("selectedTranslation").textContent =
+      button.getAttribute("data-translation") || "الترجمة غير مسجلة";
+
+    byId("overlay").className = "overlay open";
+    byId("overlay").setAttribute("aria-hidden", "false");
+  }
+
+  function closeTranslation() {
+    byId("overlay").className = "overlay";
+    byId("overlay").setAttribute("aria-hidden", "true");
+  }
+
+  function updateProgress() {
+    var count = 0;
+    var selects = document.querySelectorAll("select[data-id]");
+    var i;
+
+    for (i = 0; i < selects.length; i++) {
+      if (selects[i].value) count++;
+    }
+
+    byId("progressText").textContent = count + " / 5";
+    byId("progressBar").style.width = (count * 20) + "%";
+  }
+
+  function clearCard(id) {
+    var card = byId("card-" + id);
+    card.className = "reading-card";
+    byId("feedback-" + id).textContent = "";
+    byId("solution-" + id).textContent = "";
+    byId("result").className = "result";
+  }
+
+  function checkAnswers(showSolutions) {
+    var answered = 0;
+    var score = 0;
+    var id;
+
+    for (id = 1; id <= 5; id++) {
+      if (byId("answer-" + id).value) answered++;
+    }
+
+    if (!showSolutions && answered < 5) {
+      showToast("جاوب على النصوص كاملة. باقي " + (5 - answered) + ".");
+      return;
+    }
+
+    for (id = 1; id <= 5; id++) {
+      var card = byId("card-" + id);
+      var select = byId("answer-" + id);
+      var answer = card.getAttribute("data-answer");
+      var feedback = byId("feedback-" + id);
+      var solution = byId("solution-" + id);
+
+      if (showSolutions) select.value = answer;
+
+      card.className = "reading-card";
+      solution.textContent = "";
+
+      if (select.value === answer) {
+        card.className = "reading-card correct";
+        feedback.textContent = "✓ صحيح";
+        score++;
+      } else {
+        card.className = "reading-card wrong";
+        feedback.textContent = "✕ خطأ";
+
+        var option = select.querySelector('option[value="' + answer + '"]');
+        solution.textContent = "الحل الصحيح: " +
+          (option ? option.textContent : answer);
+      }
+    }
+
+    updateProgress();
+    byId("score").textContent = score + " / 5";
+
+    if (score === 5) {
+      byId("resultMessage").textContent = "ممتاز! جميع الأجوبة صحيحة.";
+    } else if (score >= 3) {
+      byId("resultMessage").textContent = "نتيجة مزيانة. راجع النصوص اللي غلطتي فيهم.";
+    } else {
+      byId("resultMessage").textContent = "عاود قرا العناوين وحدد الكلمات المهمة.";
+    }
+
+    byId("result").className = "result show";
+    byId("result").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+
+  function resetExercise() {
+    var id;
+
+    for (id = 1; id <= 5; id++) {
+      byId("answer-" + id).selectedIndex = 0;
+      clearCard(id);
+    }
+
+    updateProgress();
+    closeTranslation();
+    showToast("تمت إعادة التمرين.");
+  }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+
+    if (target.classList && target.classList.contains("word")) {
+      openTranslation(target);
+      return;
+    }
+
+    if (target === byId("overlay")) {
+      closeTranslation();
+    }
+  });
+
+  var selects = document.querySelectorAll("select[data-id]");
+  var i;
+
+  for (i = 0; i < selects.length; i++) {
+    selects[i].addEventListener("change", function () {
+      clearCard(this.getAttribute("data-id"));
+      updateProgress();
+    });
+  }
+
+  byId("themeBtn").addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+    this.textContent = document.body.classList.contains("dark") ? "☀" : "☾";
+  });
+
+  byId("fontPlus").addEventListener("click", function () {
+    setFontSize(readerSize + 1);
+  });
+
+  byId("fontMinus").addEventListener("click", function () {
+    setFontSize(readerSize - 1);
+  });
+
+  byId("closeBtn").addEventListener("click", closeTranslation);
+
+  byId("speakBtn").addEventListener("click", function () {
+    if (!currentWord || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      showToast("النطق ما مدعومش فهاد المتصفح.");
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    var utterance = new SpeechSynthesisUtterance(currentWord);
+    utterance.lang = "de-DE";
+    utterance.rate = 0.80;
+    window.speechSynthesis.speak(utterance);
+  });
+
+  byId("checkBtn").addEventListener("click", function () {
+    checkAnswers(false);
+  });
+
+  byId("solutionsBtn").addEventListener("click", function () {
+    checkAnswers(true);
+  });
+
+  byId("resetBtn").addEventListener("click", resetExercise);
+
+  byId("printBtn").addEventListener("click", function () {
+    window.print();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" || event.keyCode === 27) closeTranslation();
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
